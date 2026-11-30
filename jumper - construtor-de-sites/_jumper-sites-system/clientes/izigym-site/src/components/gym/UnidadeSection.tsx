@@ -54,7 +54,7 @@ export const UnidadeSection = () => {
             className="hero-copy-intro mt-8 max-w-lg text-xs font-light leading-snug lg:mt-[2.1vw] lg:max-w-none lg:text-[max(11px,0.65vw)] lg:leading-[1.15]"
           >
             <p>
-              Oferta válida até 30/11/2026, conforme condições e planos
+              Oferta válida até 30/12/2026, conforme condições e planos
               participantes da campanha.
               <br />
               Consulte o regulamento na unidade
@@ -70,7 +70,7 @@ export const UnidadeSection = () => {
               </span>
             </p>
             <p className="mt-4 lg:mt-[0.9vw]">
-              As mensalidades de novembro e dezembro serão de apenas{" "}
+              A mensalidade de dezembro será de apenas{" "}
               <span className="whitespace-nowrap">R$ 0,27.</span>
             </p>
           </div>

@@ -428,3 +428,10 @@ e no oficial. Izi One mantém seu destino anterior; CTAs internos continuam
 levando ao box Prime. Após revisão dev e merge, publicar pelo wrapper
 `npm run deploy:cloudflare -- --promote=principal-prime-blackizi-2026-11-30`. Manifesto restrito
 ao institucional; demais sites, preços, LPs e Worker preservados.
+
+### Promoção Izi Prime em dezembro — 30/11/2026
+
+Banner, card e FAQ do institucional indicam R$ 0,27 em dezembro de 2026.
+Validade até 30/12/2026 e R$ 187/mês a partir de janeiro de 2027.
+Após revisão dev e merge, publicar pelo wrapper
+`npm run deploy:cloudflare -- --promote=principal-prime-december-2026-11-30`.
