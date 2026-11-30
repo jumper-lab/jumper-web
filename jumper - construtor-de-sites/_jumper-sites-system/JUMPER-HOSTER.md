@@ -419,3 +419,12 @@ ao institucional; demais sites, LPs e Worker preservados.
 Oferta confirmada pelo usuário: R$ 0,27/mês em novembro e dezembro de 2026; a partir de janeiro de 2027, R$ 187/mês. Textos consistentes no hero, card, CTAs, FAQ e rodapé, incluindo a prévia independente. Formulário, scripts, links e demais sites preservados.
 
 Revisão: `data/releases/cerrocora-periodo-2026-11-18.json`; publicação live com `npm run deploy:cloudflare -- --promote=cerrocora-periodo-2026-11-18`, limitada a `cerrocora/index.html`. DEV com `npm run deploy:dev -- --allow=izigym-lp-vilaromana`. Nenhuma configuração de cobrança ou cupom externo é alterada.
+
+### Checkout BLACKIZI do Izi Prime — 30/11/2026
+
+O botão do card Izi Prime usa o checkout Pacto fornecido pelo usuário, com
+`un=1`, a chave existente, `pl=2` e `cupom=BLACKIZI`, no Desenvolvimento 1
+e no oficial. Izi One mantém seu destino anterior; CTAs internos continuam
+levando ao box Prime. Após revisão dev e merge, publicar pelo wrapper
+`npm run deploy:cloudflare -- --promote=principal-prime-blackizi-2026-11-30`. Manifesto restrito
+ao institucional; demais sites, preços, LPs e Worker preservados.
