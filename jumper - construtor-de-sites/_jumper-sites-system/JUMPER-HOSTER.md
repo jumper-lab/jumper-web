@@ -450,3 +450,8 @@ Retiradas as referências a Black Friday da LP dev e live, incluindo título, de
 ### LP Cerro Corá — frase do destaque em uma linha (01/12/2026)
 
 Fonte de “Plano completo com studio, cycle e relax ilimitados.” reduzida para 17px no desktop e fluida no mobile, mantendo uma linha sem alterar o texto. Regra restrita a `.hero .hero-offer .hero-benefit`, inline para preservar os assets compartilhados e as prévias independentes. Release: `cerrocora-hero-benefit-2026-12-01`. Valores, campanha de dezembro, validade, formulário e links preservados.
+
+
+### LP Cerro Corá — banner inicial e identificação (01/12/2026)
+
+Retirado “DEZEMBRO ·” somente da identificação superior do hero, que passa a “[ IZI VILA ROMANA ]”, no dev e no live. Fora do banner, conteúdo, preços, validade, formulário e demais ajustes preservados. Banner atualizado com o texto fornecido pelo usuário: “Comece agora! 1ª Mensalidade só em janeiro de 2027”, matrícula durante a promoção e treino ainda em 2026, validade até 30/12/2026 e aviso de mensalidade de dezembro por R$ 0,27. CTA mantém o formulário; link de consulta leva à localização/contato da unidade. Release: `cerrocora-banner-janeiro-2026-12-01`.
