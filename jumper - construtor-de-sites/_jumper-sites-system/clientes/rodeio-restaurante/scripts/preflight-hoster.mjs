@@ -173,7 +173,7 @@ export function validatePromotionScope(promotion, release) {
   const approvedDesign = ['principal-design-mobile-2026-11-18', 'principal-restore-2026-11-18', 'principal-approved-2026-11-18', 'principal-mobile-close-2026-11-18', 'principal-menu-right-2026-11-18', 'principal-mobile-cta-order-2026-11-18', 'principal-faq-pills-2026-11-18', 'principal-close-round-2026-11-18', 'principal-hero-bg-vh-2026-11-18', 'principal-hero-visible-vh-2026-11-18', 'principal-sticky-scroll-2026-11-18', 'principal-hero-center-2026-11-18', 'principal-sticky-after-hero-2026-11-18', 'principal-sticky-slow-fade-2026-11-18', 'principal-gallery-gap-2026-11-18', 'principal-mobile-plan-order-2026-11-18', 'principal-prime-cta-target-2026-11-18', 'principal-sticky-prime-2026-11-18', 'principal-prime-027-2026-11-18', 'principal-prime-period-2026-11-18', 'principal-prime-blackizi-2026-11-30', 'principal-prime-december-2026-11-30', 'principal-home-offer-copy-2026-12-01'].includes(release);
   const primeOffer = release === 'principal-prime-099-2026-11-12';
   const principalCep = release === 'principal-cep-2026-11-09';
-  const cerroBlackFriday = ['cerrocora-oferta-dezembro-2026-12-01', 'cerrocora-remove-label-2026-12-01', 'cerrocora-dezembro-2026-12-01', 'cerrocora-black-friday-2026-11-18', 'cerrocora-periodo-2026-11-18'].includes(release);
+  const cerroBlackFriday = ['cerrocora-hero-benefit-2026-12-01', 'cerrocora-oferta-dezembro-2026-12-01', 'cerrocora-remove-label-2026-12-01', 'cerrocora-dezembro-2026-12-01', 'cerrocora-black-friday-2026-11-18', 'cerrocora-periodo-2026-11-18'].includes(release);
   const cerroBenefits = release === 'cerrocora-bioimpedancia-2026-11-03';
   const bioimpedance = release === 'principal-bioimpedance-2026-11-03';
   const scheduledIzi = ['izi-official-2026-11-01', 'izi-december-prices-2026-12-01'].includes(release);
@@ -201,6 +201,7 @@ export async function readPromotion(args = []) {
   const flags = args.filter(arg => arg !== '--audit');
   if (!flags.length) return null;
   const releases = {
+    '--promote=cerrocora-hero-benefit-2026-12-01': 'cerrocora-hero-benefit-2026-12-01',
     '--promote=cerrocora-oferta-dezembro-2026-12-01': 'cerrocora-oferta-dezembro-2026-12-01',
     '--promote=cerrocora-remove-label-2026-12-01': 'cerrocora-remove-label-2026-12-01',
     '--promote=cerrocora-dezembro-2026-12-01': 'cerrocora-dezembro-2026-12-01',

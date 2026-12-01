@@ -445,3 +445,8 @@ Pedido do usuário: remover todas as referências a novembro e informar a valida
 ### LP Cerro Corá — oferta de dezembro (01/12/2026)
 
 Retiradas as referências a Black Friday da LP dev e live, incluindo título, descrição, destaque, selo, condições, FAQ, rodapé e identificação da campanha no HTML. Oferta de dezembro com validade até 30/12/2026; valores, formulário, links, scripts e demais ajustes preservados. Release: `cerrocora-oferta-dezembro-2026-12-01`, limitada ao HTML oficial de Cerro Corá. DEV limitado a `izigym-lp-vilaromana`.
+
+
+### LP Cerro Corá — frase do destaque em uma linha (01/12/2026)
+
+Fonte de “Plano completo com studio, cycle e relax ilimitados.” reduzida para 17px no desktop e fluida no mobile, mantendo uma linha sem alterar o texto. Regra restrita a `.hero .hero-offer .hero-benefit`, inline para preservar os assets compartilhados e as prévias independentes. Release: `cerrocora-hero-benefit-2026-12-01`. Valores, campanha de dezembro, validade, formulário e links preservados.
