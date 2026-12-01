@@ -26,7 +26,7 @@ test('asset inventory detects added, changed and removed files',async()=>{
 });
 
 test('prepared package allows only reviewed official differences', async()=>{
-  const r=await readPromotion(['--promote=principal-prime-december-2026-11-30']);
+  const r=await readPromotion(['--promote=izi-december-prices-2026-12-01']);
   const root=new URL('../../hoster-dist/',import.meta.url);
   const candidate=asset=>readFile(new URL(asset,root));
   const fake=async url=>{
@@ -44,7 +44,7 @@ test('official Cerro Cora keeps the Clixx form and its complete asset bundle', a
   assert.ok(html.includes('<form class="clx2-form" id="clx2Form">'));
   assert.ok(!html.includes('id="lead-form"'));
   assert.ok(html.includes('R$ 0,27/mês em novembro e dezembro de 2026'));
-  assert.ok(html.includes('A partir de janeiro de 2027, R$ 187/mês.'));
+  assert.ok(html.includes('A partir de janeiro de 2027, R$ 217/mês.'));
   assert.ok(!html.includes('Depois, R$ 187/mês.'));
   assert.ok(!html.includes('R$ 0,99'));
   const assets=[...html.matchAll(/(?:src|href)="(\/cerrocora\/_astro\/[\w.-]+)"/g)].map(match=>match[1]);

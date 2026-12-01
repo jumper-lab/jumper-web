@@ -21,7 +21,7 @@ export const plans: GymPlan[] = [
     trackingPlacement: "plan_card_izi_one",
     name: "Izi One",
     description: "Plano essencial para treinar na unidade de matrícula.",
-    price: 157,
+    price: 187,
     features: [
       "Musculação",
       "Cardio",
@@ -35,7 +35,7 @@ export const plans: GymPlan[] = [
     trackingPlacement: "plan_card_izi_prime",
     name: "Izi Prime",
     description: "Plano completo com benefícios exclusivos IZI Prime.",
-    price: 187,
+    price: 217,
     promotionalPrice: 0.27,
     promotionalPeriod: "Dezembro/2026",
     regularPriceStarts: "janeiro de 2027",
