@@ -51,7 +51,7 @@ const faqItems = [
   },
   {
     question: "Quais são os preços dos planos?",
-    answer: "Izi One: R$ 157,00 por mês. Izi Prime: R$ 0,27 em dezembro de 2026. A partir de janeiro de 2027, R$ 187,00 por mês.",
+    answer: "Izi One: R$ 187,00 por mês. Izi Prime: R$ 0,27 em dezembro de 2026. A partir de janeiro de 2027, R$ 217,00 por mês.",
   },
 ];
 

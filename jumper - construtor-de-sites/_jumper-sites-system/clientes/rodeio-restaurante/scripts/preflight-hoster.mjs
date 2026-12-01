@@ -176,7 +176,7 @@ export function validatePromotionScope(promotion, release) {
   const cerroBlackFriday = ['cerrocora-black-friday-2026-11-18', 'cerrocora-periodo-2026-11-18'].includes(release);
   const cerroBenefits = release === 'cerrocora-bioimpedancia-2026-11-03';
   const bioimpedance = release === 'principal-bioimpedance-2026-11-03';
-  const scheduledIzi = release === 'izi-official-2026-11-01';
+  const scheduledIzi = ['izi-official-2026-11-01', 'izi-december-prices-2026-12-01'].includes(release);
   const developmentCopies = release === 'izi-development-copies-2026-10-29';
   const combinedIzi = release === 'izi-clixx-horarios-2026-10-26';
   const principal = ['principal-tracking-2026-10-13', 'principal-horarios-2026-10-26'].includes(release);
@@ -203,6 +203,7 @@ export async function readPromotion(args = []) {
   const releases = {
     '--promote=cerrocora-periodo-2026-11-18': 'cerrocora-periodo-2026-11-18',
     '--promote=cerrocora-black-friday-2026-11-18': 'cerrocora-black-friday-2026-11-18',
+    '--promote=izi-december-prices-2026-12-01': 'izi-december-prices-2026-12-01',
     '--promote=principal-prime-december-2026-11-30': 'principal-prime-december-2026-11-30',
     '--promote=principal-prime-blackizi-2026-11-30': 'principal-prime-blackizi-2026-11-30',
     '--promote=principal-prime-period-2026-11-18': 'principal-prime-period-2026-11-18',
