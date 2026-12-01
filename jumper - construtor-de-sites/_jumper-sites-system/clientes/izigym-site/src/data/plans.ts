@@ -45,6 +45,6 @@ export const plans: GymPlan[] = [
       "Izi Relax",
       "5 convidados por mês",
     ],
-    checkoutUrl: "https://vendas.online.sistemapacto.com.br/checkout?un=1&k=6e2660773cc378e250e6a8731d6830e5&pl=2&cupom=BLACKIZI",
+    checkoutUrl: "https://vendas.online.sistemapacto.com.br/checkout?un=1&k=6e2660773cc378e250e6a8731d6830e5&pl=2&cupom=IZI2027",
   },
 ];

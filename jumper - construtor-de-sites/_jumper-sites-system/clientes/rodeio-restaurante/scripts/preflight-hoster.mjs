@@ -176,7 +176,7 @@ export function validatePromotionScope(promotion, release) {
   const cerroBlackFriday = ['cerrocora-sem-faixa-banner-2026-12-01', 'cerrocora-condicoes-banner-2026-12-01', 'cerrocora-banner-janeiro-2026-12-01', 'cerrocora-hero-benefit-2026-12-01', 'cerrocora-oferta-dezembro-2026-12-01', 'cerrocora-remove-label-2026-12-01', 'cerrocora-dezembro-2026-12-01', 'cerrocora-black-friday-2026-11-18', 'cerrocora-periodo-2026-11-18'].includes(release);
   const cerroBenefits = release === 'cerrocora-bioimpedancia-2026-11-03';
   const bioimpedance = release === 'principal-bioimpedance-2026-11-03';
-  const scheduledIzi = ['izi-official-2026-11-01', 'izi-december-prices-2026-12-01'].includes(release);
+  const scheduledIzi = ['izi-official-2026-11-01', 'izi-december-prices-2026-12-01', 'izi-coupon-2027-2026-12-01'].includes(release);
   const developmentCopies = release === 'izi-development-copies-2026-10-29';
   const combinedIzi = release === 'izi-clixx-horarios-2026-10-26';
   const principal = ['principal-tracking-2026-10-13', 'principal-horarios-2026-10-26'].includes(release);
@@ -201,6 +201,7 @@ export async function readPromotion(args = []) {
   const flags = args.filter(arg => arg !== '--audit');
   if (!flags.length) return null;
   const releases = {
+    '--promote=izi-coupon-2027-2026-12-01': 'izi-coupon-2027-2026-12-01',
     '--promote=cerrocora-sem-faixa-banner-2026-12-01': 'cerrocora-sem-faixa-banner-2026-12-01',
     '--promote=cerrocora-condicoes-banner-2026-12-01': 'cerrocora-condicoes-banner-2026-12-01',
     '--promote=cerrocora-banner-janeiro-2026-12-01': 'cerrocora-banner-janeiro-2026-12-01',

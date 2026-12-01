@@ -1,4 +1,5 @@
-export const PRIME_CHECKOUT = 'https://vendas.online.sistemapacto.com.br/checkout?un=1&k=6e2660773cc378e250e6a8731d6830e5&pl=2&cupom=0,99_IZI';
+export const PRIME_COUPON = 'IZI2027';
+export const PRIME_CHECKOUT = `https://vendas.online.sistemapacto.com.br/checkout?un=1&k=6e2660773cc378e250e6a8731d6830e5&pl=2&cupom=${PRIME_COUPON}`;
 const storageKey = 'izi:checkout-attribution:v1';
 const isCampaignKey = (key: string) => /^utm_[a-z0-9_]+$/.test(key) || key === 'gclid' || key === 'fbclid';
 const personalCampaignKey = /^utm_(?:e_?mail|phone|telephone|telefone|celular|whatsapp|cpf|cnpj|rg|nome|name|first_name|last_name|full_name|address|endereco|user_id|customer_id|contact_id|subscriber_id)(?:_|$)/;

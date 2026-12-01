@@ -110,7 +110,7 @@ test('all eight placements emit once and the legacy Meta call targets only Cativ
     assert.equal(event.fbclid, 'fb');
     assert.equal(event.email, undefined);
     assert.ok(!new URL(event.checkout_url).searchParams.has('k'));
-    assert.equal(new URL(event.checkout_url).searchParams.get('cupom'), '0,99_IZI');
+    assert.equal(new URL(event.checkout_url).searchParams.get('cupom'), 'IZI2027');
   }
   assert.deepEqual(f.calls, positions.map(() => ['trackSingle', '922916223883872', 'InitiateCheckout']));
   assert.ok(f.links.every(link => new URL(link.href).searchParams.has('k')));
