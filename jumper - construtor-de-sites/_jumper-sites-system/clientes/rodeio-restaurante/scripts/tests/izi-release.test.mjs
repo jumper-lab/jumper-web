@@ -26,7 +26,7 @@ test('asset inventory detects added, changed and removed files',async()=>{
 });
 
 test('prepared package allows only reviewed official differences', async()=>{
-  const r=await readPromotion(['--promote=cerrocora-remove-label-2026-12-01']);
+  const r=await readPromotion(['--promote=cerrocora-oferta-dezembro-2026-12-01']);
   const root=new URL('../../hoster-dist/',import.meta.url);
   const candidate=asset=>readFile(new URL(asset,root));
   const fake=async url=>{
@@ -47,7 +47,7 @@ test('official Cerro Cora keeps the Clixx form and its complete asset bundle', a
   assert.ok(html.includes('A partir de janeiro de 2027, R$ 217/mês.'));
   assert.ok(!html.includes('Depois, R$ 187/mês.'));
   assert.ok(!html.includes('R$ 0,99'));
-  assert.doesNotMatch(html, /novembro|nov\./i);
+  assert.doesNotMatch(html, /novembro|nov\.|black[ -]?friday/i);
   const assets=[...html.matchAll(/(?:src|href)="(\/cerrocora\/_astro\/[\w.-]+)"/g)].map(match=>match[1]);
   assert.equal(assets.length,2);
   assert.doesNotMatch(html, /(?:src|href)="\/izigym-lp-vilaromana\/_astro\//);

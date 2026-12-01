@@ -440,3 +440,8 @@ Após revisão dev e merge, publicar pelo wrapper
 ### LP Cerro Corá — validade em dezembro (01/12/2026)
 
 Pedido do usuário: remover todas as referências a novembro e informar a validade até 30/12/2026, em dev e live. Valores atuais de cada ambiente, formulário, encaminhamentos e site institucional preservados. Release: `cerrocora-dezembro-2026-12-01`, limitada a `cerrocora/index.html`. DEV: `--allow=izigym-lp-vilaromana`.
+
+
+### LP Cerro Corá — oferta de dezembro (01/12/2026)
+
+Retiradas as referências a Black Friday da LP dev e live, incluindo título, descrição, destaque, selo, condições, FAQ, rodapé e identificação da campanha no HTML. Oferta de dezembro com validade até 30/12/2026; valores, formulário, links, scripts e demais ajustes preservados. Release: `cerrocora-oferta-dezembro-2026-12-01`, limitada ao HTML oficial de Cerro Corá. DEV limitado a `izigym-lp-vilaromana`.
