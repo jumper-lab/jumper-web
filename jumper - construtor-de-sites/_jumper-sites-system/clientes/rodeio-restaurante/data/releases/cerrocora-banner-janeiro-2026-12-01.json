@@ -5,14 +5,15 @@
   "approvedRequest": "Retirar DEZEMBRO da identificação superior e repetir no banner inicial da LP Cerro Corá o texto do print: Comece agora! 1ª Mensalidade só em janeiro de 2027, matrícula e treino em 2026, condições até 30/12/2026 e mensalidade de dezembro R$ 0,27. Dev e live, com formulário e demais páginas preservados.",
   "baselineMain": "619bf238f99984615aab9ab5b0793939b896a339",
   "workerSha256": "d1aca73437b9602952471c62991c99f287ceb015c2eecf5bfeb82193dd25d7c5",
-  "lpSourceSha256": "9ee77544ea0a23f2c50c6b253ca24351a7efd69b81d05597e068e08dd2cc46df",
+  "lpSourceSha256": "f33f491ba4691a78a824109314b113e72d0619118df80fb037dd656780be562a",
   "pages": [
     {
       "asset": "cerrocora/index.html",
-      "candidateSha256": "fef736940ee0c9c3fdacf99583388905883c36eec63e69f0adea1b1815270814",
+      "candidateSha256": "5a68415fabb4cd921e0618090769bd7098d7bd6b6839aebb1fbd1a08b0f807c3",
       "publishedSha256": [
         "8789331bde27c562ca23d2f8f400fa0b4877e63bffc8a2ef5217e1d42574c2a5",
-        "fef736940ee0c9c3fdacf99583388905883c36eec63e69f0adea1b1815270814"
+        "fef736940ee0c9c3fdacf99583388905883c36eec63e69f0adea1b1815270814",
+        "5a68415fabb4cd921e0618090769bd7098d7bd6b6839aebb1fbd1a08b0f807c3"
       ]
     }
   ],
@@ -74,6 +75,7 @@
     "_official/izigym/sitemap.xml": "bf3f5c23c7b43e3cc4bdcb8100e309a269695e1110dad7e7ea45feff39d3a968",
     "cerrocora/_astro/simple.ConiH_ZM.css": "73f75bdd343fcc765c15406215036e6d7bb7988a7f46e8a2a3fd3c36f3d6840f",
     "cerrocora/_astro/simple.astro_astro_type_script_index_0_lang.DxTKZI4T.js": "111d31969f74d7488da0b3e08616975e9b2cf501c4894f5df8723b58a84b3991",
-    "cerrocora/index.html": "fef736940ee0c9c3fdacf99583388905883c36eec63e69f0adea1b1815270814"
-  }
+    "cerrocora/index.html": "5a68415fabb4cd921e0618090769bd7098d7bd6b6839aebb1fbd1a08b0f807c3"
+  },
+  "fitNote": "Fonte do novo título com prioridade explícita sobre CSS compilado; 74px máximo no desktop para preservar duas linhas."
 }
