@@ -51,9 +51,13 @@ export const UnidadeSection = () => {
           </a>
           <div
             style={{ animationDelay: "940ms" }}
-            className="hero-copy-intro mt-8 max-w-lg text-xs font-light leading-snug lg:mt-[2.1vw] lg:max-w-none lg:text-[max(11px,0.65vw)] lg:leading-[1.15]"
+            className="hero-copy-intro mt-4 max-w-lg text-[11px] font-light leading-snug lg:mt-[0.9vw] lg:max-w-none lg:text-[clamp(11px,0.62vw,12px)]"
           >
             <p>
+              A mensalidade de dezembro será de apenas{" "}
+              <span className="whitespace-nowrap">R$ 0,27.</span>
+            </p>
+            <p className="mt-1">
               Oferta válida até 30/12/2026, conforme condições e planos
               participantes da campanha.
               <br />
@@ -68,10 +72,6 @@ export const UnidadeSection = () => {
                 clique aqui.
               </a>
               </span>
-            </p>
-            <p className="mt-4 lg:mt-[0.9vw]">
-              A mensalidade de dezembro será de apenas{" "}
-              <span className="whitespace-nowrap">R$ 0,27.</span>
             </p>
           </div>
         </div>

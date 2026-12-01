@@ -170,7 +170,7 @@ async function liveWorkerFeatures() {
 }
 
 export function validatePromotionScope(promotion, release) {
-  const approvedDesign = ['principal-design-mobile-2026-11-18', 'principal-restore-2026-11-18', 'principal-approved-2026-11-18', 'principal-mobile-close-2026-11-18', 'principal-menu-right-2026-11-18', 'principal-mobile-cta-order-2026-11-18', 'principal-faq-pills-2026-11-18', 'principal-close-round-2026-11-18', 'principal-hero-bg-vh-2026-11-18', 'principal-hero-visible-vh-2026-11-18', 'principal-sticky-scroll-2026-11-18', 'principal-hero-center-2026-11-18', 'principal-sticky-after-hero-2026-11-18', 'principal-sticky-slow-fade-2026-11-18', 'principal-gallery-gap-2026-11-18', 'principal-mobile-plan-order-2026-11-18', 'principal-prime-cta-target-2026-11-18', 'principal-sticky-prime-2026-11-18', 'principal-prime-027-2026-11-18', 'principal-prime-period-2026-11-18', 'principal-prime-blackizi-2026-11-30', 'principal-prime-december-2026-11-30'].includes(release);
+  const approvedDesign = ['principal-design-mobile-2026-11-18', 'principal-restore-2026-11-18', 'principal-approved-2026-11-18', 'principal-mobile-close-2026-11-18', 'principal-menu-right-2026-11-18', 'principal-mobile-cta-order-2026-11-18', 'principal-faq-pills-2026-11-18', 'principal-close-round-2026-11-18', 'principal-hero-bg-vh-2026-11-18', 'principal-hero-visible-vh-2026-11-18', 'principal-sticky-scroll-2026-11-18', 'principal-hero-center-2026-11-18', 'principal-sticky-after-hero-2026-11-18', 'principal-sticky-slow-fade-2026-11-18', 'principal-gallery-gap-2026-11-18', 'principal-mobile-plan-order-2026-11-18', 'principal-prime-cta-target-2026-11-18', 'principal-sticky-prime-2026-11-18', 'principal-prime-027-2026-11-18', 'principal-prime-period-2026-11-18', 'principal-prime-blackizi-2026-11-30', 'principal-prime-december-2026-11-30', 'principal-home-offer-copy-2026-12-01'].includes(release);
   const primeOffer = release === 'principal-prime-099-2026-11-12';
   const principalCep = release === 'principal-cep-2026-11-09';
   const cerroBlackFriday = ['cerrocora-dezembro-2026-12-01', 'cerrocora-black-friday-2026-11-18', 'cerrocora-periodo-2026-11-18'].includes(release);
@@ -205,6 +205,7 @@ export async function readPromotion(args = []) {
     '--promote=cerrocora-periodo-2026-11-18': 'cerrocora-periodo-2026-11-18',
     '--promote=cerrocora-black-friday-2026-11-18': 'cerrocora-black-friday-2026-11-18',
     '--promote=izi-december-prices-2026-12-01': 'izi-december-prices-2026-12-01',
+    '--promote=principal-home-offer-copy-2026-12-01': 'principal-home-offer-copy-2026-12-01',
     '--promote=principal-prime-december-2026-11-30': 'principal-prime-december-2026-11-30',
     '--promote=principal-prime-blackizi-2026-11-30': 'principal-prime-blackizi-2026-11-30',
     '--promote=principal-prime-period-2026-11-18': 'principal-prime-period-2026-11-18',
