@@ -26,7 +26,7 @@ test('asset inventory detects added, changed and removed files',async()=>{
 });
 
 test('prepared package allows only reviewed official differences', async()=>{
-  const r=await readPromotion(['--promote=izi-december-prices-2026-12-01']);
+  const r=await readPromotion(['--promote=cerrocora-dezembro-2026-12-01']);
   const root=new URL('../../hoster-dist/',import.meta.url);
   const candidate=asset=>readFile(new URL(asset,root));
   const fake=async url=>{
@@ -43,10 +43,11 @@ test('official Cerro Cora keeps the Clixx form and its complete asset bundle', a
   const html=await readFile(new URL('cerrocora/index.html',root),'utf8');
   assert.ok(html.includes('<form class="clx2-form" id="clx2Form">'));
   assert.ok(!html.includes('id="lead-form"'));
-  assert.ok(html.includes('R$ 0,27/mês em novembro e dezembro de 2026'));
+  assert.ok(html.includes('R$ 0,27/mês até 30/12/2026'));
   assert.ok(html.includes('A partir de janeiro de 2027, R$ 217/mês.'));
   assert.ok(!html.includes('Depois, R$ 187/mês.'));
   assert.ok(!html.includes('R$ 0,99'));
+  assert.doesNotMatch(html, /novembro|nov\./i);
   const assets=[...html.matchAll(/(?:src|href)="(\/cerrocora\/_astro\/[\w.-]+)"/g)].map(match=>match[1]);
   assert.equal(assets.length,2);
   assert.doesNotMatch(html, /(?:src|href)="\/izigym-lp-vilaromana\/_astro\//);

@@ -435,3 +435,8 @@ Banner, card e FAQ do institucional indicam R$ 0,27 em dezembro de 2026.
 Validade até 30/12/2026 e R$ 187/mês a partir de janeiro de 2027.
 Após revisão dev e merge, publicar pelo wrapper
 `npm run deploy:cloudflare -- --promote=principal-prime-december-2026-11-30`.
+
+
+### LP Cerro Corá — validade em dezembro (01/12/2026)
+
+Pedido do usuário: remover todas as referências a novembro e informar a validade até 30/12/2026, em dev e live. Valores atuais de cada ambiente, formulário, encaminhamentos e site institucional preservados. Release: `cerrocora-dezembro-2026-12-01`, limitada a `cerrocora/index.html`. DEV: `--allow=izigym-lp-vilaromana`.
