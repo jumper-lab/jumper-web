@@ -8,7 +8,7 @@ test('arrival UTMs persist after navigation without a query', () => {
  assert.deepEqual(readCampaign('', storage), expected);
  assert.deepEqual(readCampaign('#planos', storage), expected);
  const url = new URL(checkoutUrl(readCampaign('', storage)));
- assert.equal(url.searchParams.get('cupom'), '0,99_IZI');
+ assert.equal(url.searchParams.get('cupom'), 'IZI2027');
  assert.equal(url.searchParams.get('utm_campaign'), 'izi');
  assert.equal(url.searchParams.get('pl'), '2');
 });
@@ -35,5 +35,5 @@ test('blocked or corrupt storage does not break direct checkout', () => {
  assert.deepEqual(readCampaign('?utm_source=teste', blocked), { utm_source: 'teste' });
  assert.deepEqual(readCampaign('', blocked), {});
  assert.deepEqual(readCampaign('', { ...memory(), getItem: () => '{invalid' }), {});
- assert.equal(new URL(checkoutUrl({})).searchParams.get('cupom'), '0,99_IZI');
+ assert.equal(new URL(checkoutUrl({})).searchParams.get('cupom'), 'IZI2027');
 });

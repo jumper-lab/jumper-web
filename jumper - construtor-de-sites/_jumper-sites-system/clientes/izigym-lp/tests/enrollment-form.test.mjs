@@ -22,13 +22,15 @@ test('already enrolled is successful too, while rejection, HTTP errors and inval
   await assert.rejects(submitClixx(values, {}, async () => { throw new Error('offline'); }));
 });
 
-test('redirect uses the CRM destination, retains coupon and carries session attribution', () => {
-  const url = new URL(clixxRedirectUrl('https://vendas.online.sistemapacto.com.br/checkout?pl=2&cupom=0,99_IZI&k=account', { utm_source: 'teste', utm_campaign: 'izi', cupom: 'OUTRO' }, 'https://cerrocora.izigym.com.br/'));
-  assert.equal(url.searchParams.get('cupom'), '0,99_IZI');
+test('redirect uses the CRM destination, applies the Prime coupon and carries session attribution', () => {
+  const url = new URL(clixxRedirectUrl('https://vendas.online.sistemapacto.com.br/checkout?pl=2&cupom=BLACKIZI&k=account', { utm_source: 'teste', utm_campaign: 'izi', cupom: 'OUTRO' }, 'https://cerrocora.izigym.com.br/'));
+  assert.equal(url.searchParams.get('cupom'), 'IZI2027');
   assert.equal(url.searchParams.get('pl'), '2');
   assert.equal(url.searchParams.get('k'), 'account');
   assert.equal(url.searchParams.get('utm_source'), 'teste');
   assert.equal(url.searchParams.get('utm_campaign'), 'izi');
+  const otherPlan = new URL(clixxRedirectUrl('https://vendas.online.sistemapacto.com.br/checkout?pl=1&cupom=ONE', {}, 'https://cerrocora.izigym.com.br/'));
+  assert.equal(otherPlan.searchParams.get('cupom'), 'ONE');
   assert.throws(() => clixxRedirectUrl('javascript:alert(1)', {}, 'https://cerrocora.izigym.com.br/'));
   assert.throws(() => clixxRedirectUrl('http://insecure.example/', {}, 'https://cerrocora.izigym.com.br/'));
 });

@@ -1,4 +1,4 @@
-import { readCampaign, trackingCampaign, trackCheckout } from './checkout-attribution.ts';
+import { PRIME_COUPON, readCampaign, trackingCampaign, trackCheckout } from './checkout-attribution.ts';
 
 export const CLIXX_WEBHOOK = 'https://app.clixx.com.br/api/webhook/inscricao/d63641';
 export const CLIXX_TRACKING = 'https://app.clixx.com.br/api/tracking/form';
@@ -29,6 +29,10 @@ export async function submitClixx(values: Submission, campaign: Campaign, send: 
 export function clixxRedirectUrl(href: string, campaign: Campaign, base: string): string {
   const destination = new URL(href, base);
   if (!['https:', 'http:'].includes(destination.protocol) || (destination.protocol === 'http:' && new URL(base).protocol === 'https:')) throw new Error('Destino de inscrição inválido.');
+  if (destination.origin === 'https://vendas.online.sistemapacto.com.br' &&
+      destination.pathname === '/checkout' && destination.searchParams.get('pl') === '2') {
+    destination.searchParams.set('cupom', PRIME_COUPON);
+  }
   for (const [key, value] of Object.entries(campaign)) if (/^utm_[a-z0-9_]+$/.test(key) || ['gclid', 'fbclid'].includes(key)) destination.searchParams.set(key, value);
   return destination.href;
 }
