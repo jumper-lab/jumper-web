@@ -203,8 +203,8 @@ button { cursor: pointer; }
   transition: var(--button-color-transition);
 }
 .footer-back:is(:hover, :focus-visible) span {
-  background-color: var(--footer-link-accent);
-  border-color: var(--footer-link-accent);
+  background-color: var(--orange);
+  border-color: var(--orange);
   color: var(--paper);
 }
 .footer-back .top-arrow-in { opacity: 0; }

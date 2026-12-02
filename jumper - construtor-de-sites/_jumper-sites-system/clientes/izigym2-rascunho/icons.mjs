@@ -7,7 +7,7 @@ const shapes = {
   location: '<path d="M19 10a7 7 0 1 0-14 0c0 4.5 7 10.5 7 10.5s7-6 7-10.5Z"/><circle cx="12" cy="10" r="2.3"/>',
   photo: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m3.5 16 4.5-4 4.5 4 3-3 5 4"/><circle cx="15.5" cy="9" r="1.2"/>',
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M17.15 6.85h.01"/>',
-  top: '<path d="M6 6h12"/><path class="top-arrow-out" d="m7 15 5-5 5 5"/><path class="top-arrow-in" d="m7 15 5-5 5 5"/>',
+  top: '<path d="M6 8.5h12"/><path class="top-arrow-out" d="m7 17.5 5-5 5 5"/><path class="top-arrow-in" d="m7 17.5 5-5 5 5"/>',
 };
 
 export function actionIcon(name) {
