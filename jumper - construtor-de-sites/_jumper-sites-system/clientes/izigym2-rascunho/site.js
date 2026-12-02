@@ -352,10 +352,12 @@ if (footerMark) {
 
   function fitFooterMark() {
     const bounds = footerMark.getBoundingClientRect();
-    const gap = parseFloat(getComputedStyle(footerMark).columnGap);
-    const sideBearing = parseFloat(getComputedStyle(word).marginInlineEnd);
-    const occupied = symbol.getBoundingClientRect().width + word.getBoundingClientRect().width + sideBearing;
-    if (!occupied || bounds.width <= gap) return;
+    const imageBounds = symbol.getBoundingClientRect();
+    const textBounds = word.getBoundingClientRect();
+    const gap = textBounds.left - imageBounds.right;
+    const sideBearing = parseFloat(getComputedStyle(word).marginInlineEnd) || 0;
+    const occupied = imageBounds.width + textBounds.width + sideBearing;
+    if (!(occupied > 0 && bounds.width > gap)) return;
     availableWidth = bounds.width;
     scale *= (availableWidth - gap) / occupied;
     footerMark.style.setProperty('--footer-mark-scale', scale);
