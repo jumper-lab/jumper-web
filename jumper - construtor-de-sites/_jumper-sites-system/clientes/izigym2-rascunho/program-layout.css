@@ -7,7 +7,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 1rem;
   background: var(--paper);
 }
@@ -47,7 +46,6 @@
 .editorial-prose > .text-link,
 .editorial-prose > .button { margin-block-start: 1rem; }
 .editorial-aside {
-  border-block-start: 2px solid color-mix(in srgb, var(--orange) 60%, var(--ink));
   background: var(--sand);
   padding: clamp(1.15rem, 3vw, 2.1rem);
 }
@@ -76,7 +74,6 @@
 .legal-guide-related {
   margin-block-start: clamp(1.5rem, 3.8vw, 3rem);
   padding-block-start: clamp(1.25rem, 3vw, 2.5rem);
-  border-block-start: 1px solid var(--line);
 }
 .legal-guide-related { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; }
 

@@ -1,6 +1,5 @@
 .inside-navigation {
   padding-block-start: calc(clamp(.65rem, 1.5vw, 1.25rem) + 4.05rem);
-  border-block-end: 1px solid var(--line);
   background: var(--paper);
   color: var(--sub);
 }

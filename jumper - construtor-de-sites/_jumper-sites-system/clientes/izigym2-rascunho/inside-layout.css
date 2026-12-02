@@ -47,15 +47,9 @@
 }
 .inside-cover :is(.button--primary, .button--outline) {
   color: var(--paper);
-  border-color: var(--paper);
 }
 .inside-cover .button--primary { color: var(--ink); background: var(--paper); }
-.inside-cover .button--outline { background: rgb(15 13 11 / .30); }
-.inside-cover .button:is(:hover, :focus-visible) {
-  color: var(--paper);
-  background: #a63103;
-  border-color: #ffd0b1;
-}
+.inside-cover .button--outline { background: rgb(15 13 11 / .62); }
 .inside-cover :focus-visible { outline-color: var(--paper); }
 .inside-cover p.inside-cover-credit {
   position: absolute;
@@ -73,7 +67,6 @@
 .page-inner #lista-planos .plan-card { min-block-size: 26rem; }
 .page-inner #lista-planos .plan-card-action { inline-size: 100%; }
 .page-inner #comparativo .comparison-wrap {
-  border: 1px solid var(--line);
   border-radius: .65rem;
 }
 .unit-directory-grid .tile {
@@ -93,7 +86,6 @@
 }
 .unit-overview > div {
   padding: clamp(1.25rem, 3.2vw, 2.5rem);
-  border: 1px solid var(--line);
   border-radius: .8rem;
 }
 .unit-overview > div:first-child { background: var(--sand); }

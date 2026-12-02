@@ -56,7 +56,7 @@ export const home = `
 <main id="conteudo" tabindex="-1">
   <section class="hero scene-hero" id="topo" data-scroll-scene="hero" aria-labelledby="titulo-home">
     <div class="scene-copy">
-      <p class="eyebrow"><span class="accent-line"></span>Academia e bem-estar</p>
+      <p class="eyebrow">Academia e bem-estar</p>
       <h1 id="titulo-home"><span class="hero-line"><span>Treine no</span></span>
         <span class="hero-line hero-line--accent"><span>seu ritmo.</span></span></h1>
       <p class="scene-description">Musculação, aulas coletivas e uma rede para fazer do movimento parte da sua vida.</p>
