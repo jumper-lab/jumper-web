@@ -7,10 +7,10 @@ html { scroll-padding-top: 7.25rem; }
   pointer-events: none;
 }
 .header-inner {
-  --header-gutter: calc(max(clamp(.5rem, 2.125vw, 2.25rem), (100vw - 97rem) / 2) * .42);
+  --header-gutter: max(.5rem, calc(var(--gutter) - 1rem));
   min-height: 3rem;
   width: calc(100% - 2 * var(--header-gutter));
-  padding-inline: clamp(.65rem, 1.2vw, 1.1rem);
+  padding-inline: calc(var(--gutter) - var(--header-gutter));
   border-radius: 99px;
   background-color: var(--header-background, var(--paper));
   box-shadow: var(--header-shadow, 0 5px 24px rgb(0 0 0 / .10));
