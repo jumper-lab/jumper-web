@@ -25,6 +25,16 @@
 html { scroll-padding-block-end: 5rem; }
 :where(main, .site-footer) :focus-visible { scroll-margin-block: .5rem; }
 
+@media (forced-colors: none) {
+  :is(.plan-select-wrap, .field) select:focus-visible {
+    outline: none;
+    color: var(--paper);
+    background-color: var(--ink);
+    color-scheme: dark;
+  }
+  .plan-select-wrap:has(select:focus-visible)::after { border-color: var(--paper); }
+}
+
 @media (max-height: 460px) {
   .cookie-banner { max-block-size: 42vh; }
 }

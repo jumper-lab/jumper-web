@@ -191,6 +191,7 @@ button { cursor: pointer; }
 .faq details > p, .faq details > div { padding: 0 .15rem 1.15rem; max-width: 37rem; color: var(--sub); }
 
 .site-footer { background: var(--sand); color: var(--ink); }
+.page-home .site-footer { background-color: var(--paper); }
 .footer-main {
   --footer-link-accent: color-mix(in srgb, var(--orange) 76%, var(--ink));
   display: grid;
@@ -325,8 +326,13 @@ button { cursor: pointer; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .field { display: grid; gap: .4rem; align-content: start; }
 .field input, .field select, .field textarea {
-  width: 100%; min-height: 3rem; border: 1px solid #9d8f7f; padding: .6rem .85rem;
+  width: 100%; min-height: 3rem; padding: .6rem .85rem;
   border-radius: .22rem; background: var(--paper); color: var(--ink);
+}
+.field :is(input, textarea) { border: 1px solid #9d8f7f; }
+.field select {
+  border: 0;
+  background-color: color-mix(in srgb, var(--gray) 16%, var(--paper));
 }
 .field textarea { min-height: 6rem; resize: vertical; }
 [data-form-result] { margin-top: .8rem; font-weight: 600; }
@@ -355,7 +361,7 @@ button { cursor: pointer; }
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: var(--sand);
+  background: var(--paper);
 }
 .expansion-panel::before, .expansion-panel::after {
   content: "";
@@ -372,8 +378,8 @@ button { cursor: pointer; }
   --copy-edge: calc(var(--gutter) + 20rem);
   z-index: -1;
   background: linear-gradient(to right,
-    var(--sand),
-    color-mix(in srgb, var(--sand) 88%, transparent) var(--copy-edge),
+    var(--paper),
+    color-mix(in srgb, var(--paper) 88%, transparent) var(--copy-edge),
     transparent max(61%, calc(var(--copy-edge) + 10rem)));
 }
 .expansion-inner { padding-block: clamp(2.5rem, 5.25vw, 5rem); }
@@ -417,9 +423,9 @@ main:not(:has(.hero)) .card-grid + p { margin-top: 1.2rem; }
   .expansion-panel::before { opacity: .19; }
   .expansion-panel::after {
     background: linear-gradient(115deg,
-      var(--sand) 8%,
-      color-mix(in srgb, var(--sand) 90%, transparent) 54%,
-      color-mix(in srgb, var(--sand) 20%, transparent));
+      var(--paper) 8%,
+      color-mix(in srgb, var(--paper) 90%, transparent) 54%,
+      color-mix(in srgb, var(--paper) 20%, transparent));
   }
   .comparison-wrap { overflow: visible; margin-block: 1.25rem 0; }
   .comparison, .comparison :is(caption, tbody, tr) { display: block; }
@@ -467,6 +473,9 @@ main:not(:has(.hero)) .card-grid + p { margin-top: 1.2rem; }
 }
 .local-form :is(input, select):focus-visible { outline-offset: 2px; }
 .local-form [aria-invalid="true"] { border-color: var(--form-error); }
+.local-form select[aria-invalid="true"]:not(:focus-visible) {
+  background-color: color-mix(in srgb, var(--form-error) 12%, var(--paper));
+}
 .local-form :is(.field-hint, .field-error) {
   font-size: .875rem;
   line-height: 1.45;

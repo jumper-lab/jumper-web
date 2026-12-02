@@ -909,7 +909,7 @@ dl.program-meta { margin: 0; }
   .inside-home .network-track { grid-auto-columns: 83vw; }
   .inside-home .rail-footer { gap: .6rem; }
 }
-.home-close { background: var(--sand); }
+.home-close { background: var(--paper); }
 .home-close-inner {
   display: flex;
   align-items: center;
@@ -1064,6 +1064,7 @@ dl.program-meta { margin: 0; }
   font: 400 clamp(1rem, 1.4vw, 1.2rem)/1.4 var(--display);
   cursor: pointer;
 }
+.page-home .plan-select-wrap select { background-color: var(--paper); }
 .plan-checkout-note { margin-bottom: 1rem; font-size: .9rem; color: var(--sub); }
 .plan-studio .plan-card-grid {
   gap: clamp(.85rem, 1.65vw, 1.6rem);
