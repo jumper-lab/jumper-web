@@ -135,9 +135,9 @@ button { cursor: pointer; }
 .header-cta { justify-self: end; }
 .main-nav { display: flex; align-items: center; gap: clamp(.2rem, .65vw, .55rem); }
 .main-nav a {
-  font-family: var(--label);
+  font-family: var(--body);
   font-size: .875rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink);
   padding: .63rem .8rem;
   text-decoration: none;
@@ -376,7 +376,7 @@ main:not(:has(.hero)) .card-grid + p { margin-top: 1.2rem; }
     min-height: 3rem;
     padding: .55rem .8rem;
     color: var(--ink);
-    font: 500 .95rem/1.3 var(--label);
+    font: 400 .95rem/1.3 var(--body);
     text-decoration: none;
   }
   .mobile-nav a + a { border-top: 1px solid var(--line); }
