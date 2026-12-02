@@ -67,14 +67,14 @@ html { scroll-padding-top: 7.25rem; }
   transition: color var(--button-fade), text-shadow .75s ease;
 }
 .mobile-nav > a { --nav-accent: color-mix(in srgb, var(--orange) 76%, var(--ink)); }
-:is(.main-nav, .mobile-nav) > [aria-current="page"] {
-  color: var(--nav-accent);
-}
 :is(.main-nav, .mobile-nav) > a:focus-visible {
   color: var(--nav-accent);
   outline: 1px solid currentColor;
   outline-offset: -2px;
   border-radius: .3rem;
+}
+:is(.main-nav, .mobile-nav) > a[aria-current="page"] {
+  color: var(--orange);
 }
 .mobile-nav { border: 1px solid var(--line); border-radius: 1.15rem; box-shadow: 0 12px 34px rgb(37 31 25 / .15); }
 .menu-close-label, .mobile-menu[open] .menu-open-label { display: none; }
