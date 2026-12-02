@@ -41,9 +41,10 @@
   --section-space: clamp(2rem, 4.25vw, 4rem);
   --control-fill: #e2d5c2;
   --photo-control-fill: color-mix(in srgb, var(--control-fill) 94%, transparent);
-  --action-hover: color-mix(in srgb, var(--orange) 86%, var(--ink));
-  --action-active: #882a03;
-  --button-color-transition: background-color var(--button-fade), color var(--button-fade);
+  --control-hover-light: #f6ba95;
+  --control-pressed-light: #eeaa84;
+  --control-hover-dark: color-mix(in srgb, var(--orange) 86%, var(--ink));
+  --control-pressed-dark: #882a03;
   --line: color-mix(in srgb, var(--ink) 17%, var(--paper));
   --dark: var(--ink);
   --gutter: calc(max(clamp(1.25rem, 5vw, 5rem), (100vw - 87rem) / 2) * .42);
@@ -98,9 +99,7 @@ button { cursor: pointer; }
   vertical-align: -.22em;
 }
 .actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
-:where(.button, .chip, .rail-controls button, .faq-icon) {
-  transition: var(--button-color-transition);
-}
+:where(.button) { transition: background-color var(--button-fade); }
 .button {
   display: inline-flex;
   min-height: 3.15rem;
@@ -116,22 +115,24 @@ button { cursor: pointer; }
   line-height: 1.15;
   text-decoration: none;
 }
-.button--primary { color: var(--paper); background: var(--button); }
+.button--primary {
+  --button-hover-fill: var(--control-hover-dark);
+  --button-pressed-fill: var(--control-pressed-dark);
+  color: var(--paper);
+  background: var(--button);
+}
 .button--outline, .button--secondary { color: var(--ink); background: var(--control-fill); }
 .button--light { color: var(--ink); background: var(--paper); }
 .button:is(.button--primary, .button--outline, .button--secondary, .button--light):not(:disabled):focus-visible {
-  background-color: var(--action-hover);
-  color: var(--paper);
+  background-color: var(--button-hover-fill, var(--control-hover-light));
 }
 @media (hover: hover) and (pointer: fine) {
   .button:is(.button--primary, .button--outline, .button--secondary, .button--light):not(:disabled):hover {
-    background-color: var(--action-hover);
-    color: var(--paper);
+    background-color: var(--button-hover-fill, var(--control-hover-light));
   }
 }
 .button:is(.button--primary, .button--outline, .button--secondary, .button--light):not(:disabled):active {
-  background-color: var(--action-active);
-  color: var(--paper);
+  background-color: var(--button-pressed-fill, var(--control-pressed-light));
 }
 .muted { color: var(--sub); }
 
@@ -220,7 +221,6 @@ button { cursor: pointer; }
   height: 2rem;
   border-radius: 50%;
   background-color: var(--control-fill);
-  transition: var(--button-color-transition);
 }
 .footer-back:is(:hover, :focus-visible) span {
   background-color: var(--orange);
@@ -288,10 +288,11 @@ button { cursor: pointer; }
 .chip { display: inline-flex; align-items: center; min-height: 2.65rem; padding: .4rem .95rem; border: 0; border-radius: 99px; color: var(--ink); background: var(--control-fill); font-size: .875rem; }
 .chip[aria-pressed="true"] { color: var(--paper); background: var(--dark); }
 @media (hover: hover) and (pointer: fine) {
-  .chip[aria-pressed="false"]:hover { background: var(--action-hover); color: var(--paper); }
-  .chip[aria-pressed="true"]:hover { background: var(--action-hover); }
+  .chip[aria-pressed="false"]:hover { background-color: var(--control-hover-light); }
+  .chip[aria-pressed="true"]:hover { background-color: var(--control-hover-dark); }
 }
-.chip[aria-pressed]:active { background-color: var(--action-active); color: var(--paper); }
+.chip[aria-pressed="false"]:active { background-color: var(--control-pressed-light); }
+.chip[aria-pressed="true"]:active { background-color: var(--control-pressed-dark); }
 .comparison-wrap { overflow-x: auto; margin-block: 1.25rem; }
 .comparison { width: 100%; border-collapse: collapse; }
 .comparison th, .comparison td { text-align: left; padding: .85rem; vertical-align: top; }

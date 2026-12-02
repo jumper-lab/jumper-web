@@ -23,6 +23,8 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 .brand img:first-child { opacity: var(--brand-ink-opacity, 1); }
 .brand .brand-on-photo { opacity: var(--brand-photo-opacity, 0); }
 .header-cta {
+  --button-hover-fill: var(--control-hover-light);
+  --button-pressed-fill: var(--control-pressed-light);
   min-height: 2rem;
   padding: .4rem .9rem;
   font-size: .81rem;
@@ -53,13 +55,12 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 }
 .header-inner .menu-toggle:focus-visible,
 .header-inner .mobile-menu[open] .menu-toggle {
-  background-color: var(--action-hover);
-  color: var(--paper);
+  background-color: var(--control-hover-light);
 }
 @media (hover: hover) and (pointer: fine) {
-  .header-inner .menu-toggle:hover { background-color: var(--action-hover); color: var(--paper); }
+  .header-inner .menu-toggle:hover { background-color: var(--control-hover-light); }
 }
-.header-inner .menu-toggle:active { background-color: var(--action-active); color: var(--paper); }
+.header-inner .menu-toggle:active { background-color: var(--control-pressed-light); }
 .main-nav > a {
   color: var(--header-text, var(--ink));
   text-shadow: var(--header-text-shadow, 0 1px 8px transparent);
@@ -208,7 +209,7 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 @media (hover: hover) and (pointer: fine) {
   .rail-controls button:not([aria-disabled="true"]):hover { background: var(--orange); color: var(--paper); }
 }
-.rail-controls button:not([aria-disabled="true"]):active { background: var(--action-active); color: var(--paper); }
+.rail-controls button:not([aria-disabled="true"]):active { background: var(--control-pressed-dark); color: var(--paper); }
 .rail-controls button[aria-disabled="true"] { opacity: .43; cursor: default; }
 .chevron { width: .46rem; height: .46rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
 .chevron--back { transform: rotate(-135deg); }
@@ -731,7 +732,7 @@ dl.program-meta { margin: 0; }
   border-radius: 50%;
   background: var(--control-fill);
   color: var(--ink);
-  transition: var(--button-color-transition), rotate .2s ease-out;
+  transition: rotate .2s ease-out;
 }
 .home-faq details[open] .faq-icon {
   background: var(--orange);
@@ -1062,6 +1063,8 @@ dl.program-meta { margin: 0; }
 .plan-studio .plan-card--prime .plan-value { color: var(--paper); }
 .plan-studio .plan-card-action { width: 100%; }
 .plan-studio .plan-card--one .plan-card-action {
+  --button-hover-fill: var(--control-hover-dark);
+  --button-pressed-fill: var(--control-pressed-dark);
   background: var(--ink);
   color: var(--paper);
 }
