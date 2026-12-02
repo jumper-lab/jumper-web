@@ -754,7 +754,10 @@ dl.program-meta { margin: 0; }
   border-block-start: 1px solid color-mix(in srgb, var(--gray) 58%, var(--paper));
 }
 @media (min-width: 761px) {
-  .home-faq > .split { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
+  .home-faq > .split {
+    grid-template-columns: clamp(13rem, 22vw, 21rem) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2.75rem);
+  }
 }
 @media (max-width: 760px) {
   .home-faq > .split { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
