@@ -108,7 +108,7 @@ function document(route, content, heroImage) {
     </div>
     <div class="shell footer-signature" aria-hidden="true">
       <div class="footer-mark">
-        <img src="./assets/logo-footer.webp" width="501" height="355" alt="" loading="lazy" decoding="async">
+        <img src="./assets/logo-footer.svg" width="215" height="152" alt="" loading="lazy" decoding="async">
         <span>GYM</span>
       </div>
     </div>
