@@ -127,7 +127,7 @@ function document(route, content, heroImage) {
       <a class="button button--primary" href="${enroll}">Matricule-se ${actionIcon('membership')}</a>
     </div>
     <a class="button contact-float" href="${whatsapp}" ${whatsappEvent} aria-label="${unit ? whatsappLabel : 'Fale com a IZI no WhatsApp'}" title="${whatsappLabel}">
-      <img class="contact-glyph" src="./assets/whatsapp-glyph.svg?v=2" width="32" height="32" alt="">
+      <img class="contact-glyph" src="./assets/whatsapp-glyph.svg?v=3" width="32" height="32" alt="">
     </a>
   </div>
   ${showDiagnostics ? renderCookieConsent() : ''}
