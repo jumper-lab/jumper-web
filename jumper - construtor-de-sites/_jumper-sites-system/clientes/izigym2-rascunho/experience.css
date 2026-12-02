@@ -563,19 +563,19 @@ html { scroll-padding-top: 7.25rem; }
   min-height: 0;
   aspect-ratio: 1;
   padding: 0;
-  background-color: #302b27;
-  border-color: rgb(255 255 255 / .24);
+  background-color: rgb(255 255 255 / .7);
+  border-color: rgb(48 43 39 / .2);
   box-shadow: 0 3px 12px rgb(0 0 0 / .19);
 }
-.contact-glyph { width: 32px; height: 32px; flex: none; }
+.contact-glyph { width: 32px; height: 32px; flex: none; filter: brightness(.17); }
 .contact-float:focus-visible {
   outline-color: var(--paper);
   box-shadow: 0 0 0 6px var(--ink), 0 4px 20px #20190f20;
 }
 @media (hover: hover) and (pointer: fine) {
   .contact-float:hover {
-    background-color: #a63103;
-    border-color: rgb(255 255 255 / .5);
+    background-color: rgb(255 255 255 / .92);
+    border-color: rgb(48 43 39 / .3);
   }
 }
 
