@@ -743,7 +743,7 @@ dl.program-meta { margin: 0; }
   .unit-partners { padding-inline-start: 0; }
 }
 .home-faq { background: var(--paper); }
-.home-faq > .split,
+.home-faq .faq,
 .plan-studio > .shell {
   padding: clamp(1.25rem, 3.4vw, 3.5rem);
   border-radius: clamp(.9rem, 1.6vw, 1.4rem);
