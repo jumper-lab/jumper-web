@@ -33,6 +33,7 @@
   --sand: #f3ebdf;
   --paper: #ffffff;
   --ink: #434341;
+  --icon-ink: #242422;
   --sub: #595857;
   --gray: #939394;
   --orange: #dc4405;
@@ -224,27 +225,18 @@ button { cursor: pointer; }
   height: 2rem;
   border-radius: 50%;
   background-color: var(--control-fill);
+  color: var(--icon-ink);
+  transition: background-color var(--button-fade);
 }
-.footer-back:is(:hover, :focus-visible) span {
-  background-color: var(--orange);
-  color: var(--paper);
-}
+.footer-back:is(:hover, :focus-visible) span { background-color: var(--orange); }
 .footer-back .top-arrow-in { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .footer-back:is(:hover, :focus-visible) .top-arrow-out {
-    animation: footer-arrow-out .52s cubic-bezier(.22,.72,.26,1) both;
+  .footer-back :is(.top-arrow-in, .top-arrow-out) {
+    transition: opacity var(--button-fade), translate var(--button-fade);
   }
-  .footer-back:is(:hover, :focus-visible) .top-arrow-in {
-    animation: footer-arrow-in .52s cubic-bezier(.22,.72,.26,1) both;
-  }
-}
-@keyframes footer-arrow-out {
-  from { opacity: 1; transform: translateY(0); }
-  65%, to { opacity: 0; transform: translateY(-7px); }
-}
-@keyframes footer-arrow-in {
-  from, 22% { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  .footer-back .top-arrow-in { translate: 0 4px; }
+  .footer-back:is(:hover, :focus-visible) .top-arrow-out { opacity: 0; translate: 0 -4px; }
+  .footer-back:is(:hover, :focus-visible) .top-arrow-in { opacity: 1; translate: none; }
 }
 .footer-signature { container-type: inline-size; overflow-x: clip; }
 .footer-mark {
@@ -288,14 +280,41 @@ button { cursor: pointer; }
 .tile-body .eyebrow { color: var(--button); }
 .tile--highlight, .tile.featured { background: var(--sand); }
 .chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.55rem; }
-.chip { display: inline-flex; align-items: center; min-height: 2.65rem; padding: .4rem .95rem; border: 0; border-radius: 99px; color: var(--ink); background: var(--control-fill); font-size: .875rem; }
-.chip[aria-pressed="true"] { color: var(--paper); background: var(--dark); }
-@media (hover: hover) and (pointer: fine) {
-  .chip[aria-pressed="false"]:hover { background-color: var(--control-hover-light); }
-  .chip[aria-pressed="true"]:hover { background-color: var(--control-hover-dark); }
+.chip {
+  --chip-hover: var(--control-hover-light);
+  --chip-pressed: var(--control-pressed-light);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: .4rem .95rem;
+  border: 0;
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--control-fill);
+  font-size: .875rem;
 }
-.chip[aria-pressed="false"]:active { background-color: var(--control-pressed-light); }
-.chip[aria-pressed="true"]:active { background-color: var(--control-pressed-dark); }
+.chip[aria-pressed="true"] {
+  --chip-hover: var(--control-hover-dark);
+  --chip-pressed: var(--control-pressed-dark);
+  color: var(--paper);
+  background: var(--dark);
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--chip-hover);
+  opacity: 0;
+  transition: opacity var(--button-fade);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover::before { opacity: 1; }
+}
+.chip:active::before { background-color: var(--chip-pressed); opacity: 1; }
 .comparison-wrap { overflow-x: auto; margin-block: 1.25rem; }
 .comparison { width: 100%; border-collapse: collapse; }
 .comparison th, .comparison td { text-align: left; padding: .85rem; vertical-align: top; }
@@ -492,7 +511,7 @@ main:not(:has(.hero)) .card-grid + p { margin-top: 1.2rem; }
   color: inherit;
   text-decoration: none;
 }
-.footer-legal button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer; }
+.footer-legal button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer; transition: color var(--button-fade); }
 .footer-legal button:is(:hover, :focus-visible) { color: var(--footer-link-accent, var(--button)); }
 .legal-content { max-inline-size: 75ch; margin-inline: var(--gutter) auto; }
 .legal-content h2 { margin-block-end: 1rem; font-size: clamp(1.5rem, 3vw, 2.5rem); }
