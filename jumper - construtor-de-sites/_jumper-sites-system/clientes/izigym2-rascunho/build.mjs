@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { home } from './home.mjs';
 import { actionIcon } from './icons.mjs';
 import { renderPage } from './pages.mjs';
@@ -10,7 +10,6 @@ import { renderSeo, renderSitemap } from './seo.mjs';
 import { renderInsideHero } from './inside-hero.mjs';
 import { renderInsideNavigation } from './inside-navigation.mjs';
 
-const whatsappGlyph = (await readFile(new URL('./assets/whatsapp-glyph.svg', import.meta.url), 'utf8')).trim();
 const forDev = process.argv.includes('--dev-package');
 const diagnostics = !forDev && process.argv.includes('--diagnostics');
 const previewOrigin = forDev ? 'https://site.jumper.dev.br/izigym2' : '';
@@ -128,7 +127,7 @@ function document(route, content, heroImage) {
       <a class="button button--primary" href="${enroll}">Matricule-se ${actionIcon('membership')}</a>
     </div>
     <a class="button contact-float" href="${whatsapp}" ${whatsappEvent} aria-label="${unit ? whatsappLabel : 'Fale com a IZI no WhatsApp'}" title="${whatsappLabel}">
-      ${whatsappGlyph}
+      <img class="contact-glyph" src="./assets/whatsapp-izi.png" width="159" height="159" alt="">
     </a>
   </div>
   ${showDiagnostics ? renderCookieConsent() : ''}

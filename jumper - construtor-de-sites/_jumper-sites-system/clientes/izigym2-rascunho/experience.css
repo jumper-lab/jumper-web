@@ -543,7 +543,7 @@ html { scroll-padding-top: 7.25rem; }
   z-index: 8;
   --contact-edge: clamp(14px, 2vw, 32px);
   --contact-size: 56px;
-  --glyph-size: 36px;
+  --glyph-size: 34px;
   right: max(var(--contact-edge), env(safe-area-inset-right));
   bottom: max(var(--contact-edge), env(safe-area-inset-bottom));
   width: var(--contact-size);
