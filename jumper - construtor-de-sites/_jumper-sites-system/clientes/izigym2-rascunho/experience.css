@@ -1,6 +1,7 @@
 html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 
 .site-header {
+  --header-current: #d24105;
   position: fixed;
   inset: clamp(.65rem, 1.5vw, 1.25rem) 0 auto;
   background: transparent;
@@ -42,6 +43,7 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
     --header-control-fill: var(--photo-control-fill);
     --header-shadow: 0 5px 24px transparent;
     --header-text: var(--paper);
+    --header-current: var(--orange);
     --header-accent: #ffc3a1;
     --header-text-shadow: 0 1px 8px rgb(18 12 8 / .7);
     --header-focus: var(--sand);
@@ -76,7 +78,7 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
   border-radius: .3rem;
 }
 :is(.main-nav, .mobile-nav) > a[aria-current="page"] {
-  color: var(--orange);
+  color: var(--header-current);
 }
 .mobile-nav { border-radius: 1.15rem; box-shadow: 0 12px 34px rgb(37 31 25 / .15); }
 .menu-close-label, .mobile-menu[open] .menu-open-label { display: none; }
