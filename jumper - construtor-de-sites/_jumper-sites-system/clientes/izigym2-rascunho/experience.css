@@ -743,8 +743,6 @@ dl.program-meta { margin: 0; }
   gap: clamp(.7rem, 1.45vw, 1.12rem);
   font-size: clamp(1rem, 1.26vw, 1.22rem);
   line-height: 1.42;
-  box-shadow: inset 0 0 0 5rem transparent;
-  transition: box-shadow var(--button-fade);
 }
 .home-faq .faq details > summary::after { content: none; }
 .home-faq .faq summary:focus-visible {
@@ -781,8 +779,7 @@ dl.program-meta { margin: 0; }
 .home-faq .faq p a:is(:hover, :focus-visible) { color: #a83203; }
 @media (hover: hover) and (pointer: fine) {
   .home-faq .faq summary:hover {
-    background-color: var(--sub);
-    box-shadow: inset 0 0 0 5rem var(--ink);
+    background-color: var(--ink);
     color: var(--paper);
   }
   .home-faq details:not([open]) > summary:hover .faq-icon {
@@ -792,7 +789,12 @@ dl.program-meta { margin: 0; }
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-faq .faq summary:hover { animation: faq-darken .28s ease-out; }
   .home-faq details:not([open]) > summary:hover .faq-icon { rotate: 16deg; }
+}
+@keyframes faq-darken {
+  from { background-color: var(--sub); }
+  to { background-color: var(--ink); }
 }
 
 .header-inner .main-nav a { letter-spacing: .016em; font-size: .81rem; }
