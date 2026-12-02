@@ -343,3 +343,31 @@ if (planGrids.length) {
   orderPlanCards();
   desktopPlans.addEventListener('change', orderPlanCards);
 }
+
+const footerMark = document.querySelector('.footer-mark');
+if (footerMark) {
+  const [symbol, word] = footerMark.children;
+  let scale = 1;
+  let availableWidth = 0;
+
+  function fitFooterMark() {
+    const bounds = footerMark.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(footerMark).columnGap);
+    const sideBearing = parseFloat(getComputedStyle(word).marginInlineEnd);
+    const occupied = symbol.getBoundingClientRect().width + word.getBoundingClientRect().width + sideBearing;
+    if (!occupied || bounds.width <= gap) return;
+    availableWidth = bounds.width;
+    scale *= (availableWidth - gap) / occupied;
+    footerMark.style.setProperty('--footer-mark-scale', scale);
+  }
+
+  fitFooterMark();
+  document.fonts?.ready.then(fitFooterMark);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (footerMark.getBoundingClientRect().width !== availableWidth) fitFooterMark();
+    }).observe(footerMark);
+  } else {
+    addEventListener('resize', fitFooterMark);
+  }
+}
