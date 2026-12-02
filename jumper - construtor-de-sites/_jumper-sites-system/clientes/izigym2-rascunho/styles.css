@@ -191,7 +191,6 @@ button { cursor: pointer; }
 .faq details > p, .faq details > div { padding: 0 .15rem 1.15rem; max-width: 37rem; color: var(--sub); }
 
 .site-footer { background: var(--sand); color: var(--ink); }
-.page-home .site-footer { background-color: var(--paper); }
 .footer-main {
   --footer-link-accent: color-mix(in srgb, var(--orange) 76%, var(--ink));
   display: grid;
