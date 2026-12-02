@@ -371,8 +371,9 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
   max-inline-size: 100%;
   padding: .27rem .65rem;
   border-radius: 99px;
-  background: var(--sand);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--orange) 93%, var(--ink));
+  color: var(--paper);
+  text-align: center;
   font-size: .78rem;
   line-height: 1.35;
   letter-spacing: .015em;
