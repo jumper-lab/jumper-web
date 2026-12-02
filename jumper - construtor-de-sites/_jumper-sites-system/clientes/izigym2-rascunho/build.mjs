@@ -75,11 +75,9 @@ function document(route, content, heroImage) {
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <div class="shell header-inner">
+      <nav class="main-nav" aria-label="Navegação principal">${navLinks}</nav>
       <a class="brand" href="./index.html" data-plan-link aria-label="IZI Gym, início">${logo}${heroLogo}</a>
-      <div class="header-actions">
-        <nav class="main-nav" aria-label="Navegação principal">${navLinks}</nav>
-        <a class="button button--primary header-cta" href="${enroll}">Matricule-se</a>
-      </div>
+      <a class="button button--primary header-cta" href="${enroll}">Matricule-se</a>
       <details class="mobile-menu">
         <summary class="button menu-toggle" aria-controls="navegacao-mobile">
           <span class="menu-glyph" aria-hidden="true"></span>
