@@ -35,16 +35,9 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2.25rem;
-  text-decoration-color: currentColor;
-  text-underline-offset: .22em;
-  transition: color var(--button-fade);
 }
-.inside-navigation a:is(:hover, :focus-visible) { color: #a83203; }
 .inside-navigation [aria-current="page"] { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .inside-navigation { padding-block-start: calc(clamp(.65rem, 1.5vw, 1.25rem) + 2.95rem); }
   .inside-navigation a { min-block-size: 2.5rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .inside-navigation a { transition: none; }
 }

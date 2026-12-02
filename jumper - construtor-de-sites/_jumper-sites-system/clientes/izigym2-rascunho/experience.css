@@ -76,9 +76,6 @@ html { scroll-padding-top: 7.25rem; }
   outline-offset: -2px;
   border-radius: .3rem;
 }
-@media (hover: hover) and (pointer: fine) {
-  :is(.main-nav, .mobile-nav) > a:hover { color: var(--orange); }
-}
 .mobile-nav { border: 1px solid var(--line); border-radius: 1.15rem; box-shadow: 0 12px 34px rgb(37 31 25 / .15); }
 .menu-close-label, .mobile-menu[open] .menu-open-label { display: none; }
 .mobile-menu[open] .menu-close-label { display: inline; }
@@ -265,17 +262,7 @@ html { scroll-padding-top: 7.25rem; }
   text-decoration: none;
   transition: color var(--button-fade);
 }
-.experience-choices a::after {
-  content: "";
-  flex: 0 0 1.1rem;
-  height: 1px;
-  align-self: center;
-  background: var(--orange);
-  opacity: 0;
-  transition: opacity var(--button-fade);
-}
 .experience-choices [aria-selected="true"] { color: var(--ink); }
-.experience-choices [aria-selected="true"]::after { opacity: 1; }
 .experience-context { display: none; }
 
 .performance-switch .choice-content { grid-column: 1; grid-row: 1; }
@@ -445,7 +432,6 @@ html { scroll-padding-top: 7.25rem; }
 .plan-card > :has(+ .plan-card-action) { margin-block-end: 1.55rem; }
 .plan-card--prime :focus-visible { outline-color: var(--sand); }
 .plan-note { font-size: .87rem; color: var(--sub); margin-top: 1.3rem; max-width: 75ch; }
-.plan-note a { text-underline-offset: .18em; }
 @media (max-width: 880px) {
   .plan-card-grid { grid-template-columns: minmax(0, 1fr); max-width: 41rem; }
   .plan-card-summary { min-height: 0; }
@@ -583,7 +569,10 @@ html { scroll-padding-top: 7.25rem; }
 .unit-tour { background: var(--sand); }
 .unit-tour-video { display: block; inline-size: 100%; max-inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--dark); }
 .unit-tour-description { margin-block-start: .4rem; }
-.unit-tour-description summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.unit-tour-description summary { cursor: pointer; font-weight: 500; transition: color var(--button-fade); }
+@media (hover: hover) and (pointer: fine) {
+  .unit-tour-description summary:hover { color: var(--orange); }
+}
 .unit-tour-description p { margin-block-start: .6rem; }
 #conteudo .unit-tour .section-head { margin-bottom: 0; gap: .8rem; }
 .unit-tour .section-head .eyebrow { margin-bottom: 0; }
@@ -928,7 +917,6 @@ dl.program-meta { margin: 0; }
     font-size: clamp(1.22rem, 3.9vw, 1.65rem);
     letter-spacing: .012em;
   }
-  .experience-choices a::after { flex-basis: .65rem; }
   .experience-panel {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, .88fr);
     gap: clamp(.95rem, 3vw, 1.65rem);
@@ -992,7 +980,6 @@ dl.program-meta { margin: 0; }
     column-gap: clamp(.6rem, 1.3vw, 1.3rem);
     align-items: start;
   }
-  .experience-choices a::after { content: none; }
   .experience-context {
     display: block;
     margin-top: .56rem;
@@ -1146,7 +1133,6 @@ dl.program-meta { margin: 0; }
   font-size: .88rem;
   color: var(--sub);
 }
-.plan-foot a { text-underline-offset: .24em; }
 .plan-foot > a { color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
