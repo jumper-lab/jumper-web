@@ -1,6 +1,97 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const positionTolerance = 2;
 
+function initHeroSlideshow(track) {
+  const hero = track.closest('.scene-hero');
+  const toggle = hero.querySelector('[data-hero-toggle]');
+  const opening = track.querySelector('[data-hero-current]');
+  const slides = [{ picture: opening }, ...Array.from(track.querySelectorAll('template'), template => ({ template }))];
+  let current = opening;
+  let previous;
+  let cursor = 0;
+  let timer;
+  let loading = false;
+  let ready = false;
+  let inView = !('IntersectionObserver' in window);
+  let paused = false;
+
+  function canPlay() {
+    return ready && inView && !paused && !document.hidden && !reducedMotion.matches;
+  }
+
+  function clearCrossfade() {
+    current.removeAttribute('data-hero-enter');
+    previous?.removeAttribute('data-hero-previous');
+    previous = undefined;
+  }
+
+  function syncPlayback() {
+    toggle.hidden = !ready || reducedMotion.matches;
+    const playing = canPlay();
+    hero.toggleAttribute('data-hero-playing', playing);
+    if (playing && !timer && !loading) timer = setTimeout(advance, 6500);
+    if (!playing && timer) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+  }
+
+  async function advance() {
+    timer = undefined;
+    loading = true;
+    const next = (cursor + 1) % slides.length;
+    const slide = slides[next];
+    if (!slide.picture) {
+      slide.picture = slide.template.content.firstElementChild.cloneNode(true);
+      track.append(slide.picture);
+      slide.decoded = slide.picture.querySelector('img').decode().then(() => true, () => false);
+    }
+    const decoded = await slide.decoded;
+    if (!decoded || canPlay()) cursor = next;
+    if (decoded && canPlay() && slide.picture !== current) {
+      clearCrossfade();
+      previous = current;
+      previous.setAttribute('data-hero-previous', '');
+      previous.removeAttribute('data-hero-current');
+      current = slide.picture;
+      current.setAttribute('data-hero-enter', '');
+      current.setAttribute('data-hero-current', '');
+    }
+    loading = false;
+    syncPlayback();
+  }
+
+  track.addEventListener('animationend', event => {
+    if (event.target === current && event.animationName === 'scene-crossfade') clearCrossfade();
+  });
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.title = paused ? 'Retomar slideshow' : 'Pausar slideshow';
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) clearCrossfade();
+    syncPlayback();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    }).observe(hero);
+  }
+  slides[0].decoded = opening.querySelector('img').decode().then(() => true, () => false);
+  slides[0].decoded.then(() => {
+    ready = true;
+    hero.setAttribute('data-hero-ready', '');
+    syncPlayback();
+  });
+}
+
+const homeSlideshow = document.querySelector('[data-hero-slides]');
+if (homeSlideshow) initHeroSlideshow(homeSlideshow);
+
 function scrollLength(value, containerWidth) {
   const number = Number.parseFloat(value);
   if (!Number.isFinite(number)) return 0;

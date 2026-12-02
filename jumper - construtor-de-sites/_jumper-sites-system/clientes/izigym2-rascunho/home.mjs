@@ -66,13 +66,28 @@ export const home = `
       </div>
     </div>
     <figure class="scene-frame">
-      <picture>
-        <source media="(max-aspect-ratio: 4/5)" width="910" height="1133"
-          srcset="./assets/hero-portrait-640.webp 640w, ./assets/hero-portrait-910.webp 910w" sizes="max(100vw, 80svh)">
-        <img class="scene-image" ${imageAttributes('hero.webp', 'max(100vw, 150svh)')} fetchpriority="high"
-          alt="Pessoas se alongam com os braços erguidos durante uma aula coletiva">
-      </picture>
+      <div class="scene-slides" data-hero-slides>
+        <picture class="scene-slide" data-hero-current>
+          <source media="(max-aspect-ratio: 4/5)" width="910" height="1133"
+            srcset="./assets/hero-portrait-640.webp 640w, ./assets/hero-portrait-910.webp 910w" sizes="max(100vw, 80svh)">
+          <img class="scene-image" ${imageAttributes('hero.webp', 'max(100vw, 150svh)')} fetchpriority="high"
+            alt="Pessoas se alongam com os braços erguidos durante uma aula coletiva">
+        </picture>
+        <template>
+          <picture class="scene-slide scene-slide--strength" aria-hidden="true">
+            <img class="scene-image" ${imageAttributes('strength.webp', 'max(100vw, 134svh)')} fetchpriority="low" decoding="async" alt="">
+          </picture>
+        </template>
+        <template>
+          <picture class="scene-slide scene-slide--cycle" aria-hidden="true">
+            <img class="scene-image" ${imageAttributes('group.webp', 'max(100vw, 75svh)')} fetchpriority="low" decoding="async" alt="">
+          </picture>
+        </template>
+      </div>
     </figure>
+    <button class="scene-toggle" type="button" data-hero-toggle aria-label="Pausar slideshow do banner" aria-pressed="false" hidden>
+      <span class="rail-playback-icon" aria-hidden="true"></span>
+    </button>
   </section>
 
   <section class="section network" id="rede" aria-labelledby="titulo-unidades">

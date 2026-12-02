@@ -128,7 +128,7 @@
   html:not(.motion-fragment-entry) .inside-cover-content .inside-cover-description { --entry-delay: 195ms; --entry-y: 15px; }
   html:not(.motion-fragment-entry) .inside-cover-content .actions { --entry-delay: 245ms; --entry-y: 12px; }
   html:not(.motion-fragment-entry) .inside-cover-content:focus-within > * { animation: none; }
-  .motion-fragment-entry :is(.scene-image, .scene-copy .eyebrow, .hero-line > span, .scene-description, .scene-copy .actions) {
+  .motion-fragment-entry :is(.scene-copy .eyebrow, .hero-line > span, .scene-description, .scene-copy .actions) {
     animation: none;
   }
 
