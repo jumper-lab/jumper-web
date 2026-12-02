@@ -27,6 +27,7 @@ html { scroll-padding-top: 7.25rem; }
   padding: .4rem .9rem;
   font-size: .81rem;
   white-space: nowrap;
+  font-weight: 400;
   background-color: var(--header-control-fill, var(--control-fill));
   color: var(--header-text, var(--ink));
 }
@@ -459,6 +460,7 @@ html { scroll-padding-top: 7.25rem; }
     min-width: 6.2rem;
     padding: .5rem .78rem;
     font-size: .875rem;
+    font-weight: 400;
   }
   :is(.menu-toggle, .mobile-nav a, .page-actions a) { -webkit-tap-highlight-color: transparent; }
   .page-actions {
