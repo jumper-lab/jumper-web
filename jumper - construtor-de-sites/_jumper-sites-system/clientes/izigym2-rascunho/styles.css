@@ -133,21 +133,21 @@ button { cursor: pointer; }
 .site-header { position: sticky; z-index: 10; inset-block-start: 0; background: var(--paper); }
 .header-inner {
   display: grid;
-  grid-template-columns: minmax(8rem, 1fr) auto minmax(8rem, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  min-height: 5.15rem;
-  gap: 1rem;
+  gap: clamp(.65rem, 1.2vw, 1.25rem);
 }
 .brand { display: inline-flex; width: fit-content; text-decoration: none; align-items: center; }
 .brand img { width: 3.15rem; }
-.header-cta { justify-self: end; }
-.main-nav { display: flex; align-items: center; gap: clamp(.2rem, .65vw, .55rem); }
+.header-inner > .brand { grid-column: 2; justify-self: center; }
+.header-actions { grid-column: 3; display: flex; justify-self: end; align-items: center; gap: clamp(.6rem, 1vw, 1rem); }
+.main-nav { display: flex; align-items: center; gap: clamp(.1rem, .3vw, .4rem); }
 .main-nav a {
   font-family: var(--body);
   font-size: .875rem;
   font-weight: 400;
   color: var(--ink);
-  padding: .63rem .8rem;
+  padding: .57rem clamp(.25rem, .36vw, .6rem);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -293,14 +293,6 @@ button { cursor: pointer; }
 .field textarea { min-height: 6rem; resize: vertical; }
 [data-form-result] { margin-top: .8rem; font-weight: 600; }
 
-@media (max-width: 1060px) {
-  .header-inner { grid-template-columns: auto 1fr auto; }
-  .main-nav { justify-self: center; gap: .1rem; }
-  .main-nav a { padding-inline: .55rem; }
-}
-@media (max-width: 860px) {
-  .main-nav { display: none; }
-}
 @media (max-width: 680px) {
   :root { --gutter: clamp(.875rem, 4vw, 1.125rem); }
   html { scroll-padding-top: 80px; }
@@ -358,7 +350,8 @@ main:not(:has(.hero)) .card-grid + p { margin-top: 1.2rem; }
 .section .split img { align-self: stretch; object-fit: cover; }
 .form-grid { max-width: 48rem; margin-block: 1.25rem; }
 .comparison caption { text-align: left; padding-bottom: .65rem; color: var(--sub); }
-@media (max-width: 860px) {
+@media (width < 1180px) {
+  .header-actions { display: none; }
   .mobile-menu { display: block; }
   .menu-toggle { list-style: none; cursor: pointer; }
   .menu-toggle::-webkit-details-marker { display: none; }

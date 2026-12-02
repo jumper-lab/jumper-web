@@ -268,7 +268,7 @@ if (mobileMenu) {
   mobileMenu.addEventListener('focusout', event => {
     if (mobileMenu.open && event.relatedTarget && !mobileMenu.contains(event.relatedTarget)) closeMenu();
   });
-  matchMedia('(max-width: 860px)').addEventListener('change', closeMenu);
+  matchMedia('(width < 1180px)').addEventListener('change', closeMenu);
   addEventListener('pageshow', closeMenu);
 }
 
