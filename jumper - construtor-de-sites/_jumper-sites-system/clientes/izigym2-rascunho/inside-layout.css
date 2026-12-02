@@ -211,11 +211,6 @@
     --entry-y: -8px;
     animation: izi-arrive 275ms var(--menu-delay, 25ms) var(--entry-ease) backwards;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .main-nav a { text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .42em; }
-    .main-nav a:is(:hover, :focus-visible) { text-decoration-line: underline; text-decoration-color: currentColor; }
-  }
-
   [data-motion-profile]:focus-within,
   [data-motion-profile]:focus-within *,
   .mobile-menu .mobile-nav:focus-within a { animation: none !important; }
