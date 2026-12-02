@@ -602,8 +602,12 @@ html { scroll-padding-top: 7.25rem; }
 .unit-slide--location:is(:nth-child(2):not([data-rail-index]), [data-rail-index="1"]) img { object-position: center 45%; }
 .unit-slide--location .unit-slide-label { padding: .9rem .05rem .2rem; }
 .unit-slide--location .unit-slide-label p { display: block; padding: 0; color: var(--sub); font-weight: 400; font-size: .82rem; }
-.unit-slide--location .unit-slide-label h3 { font-size: clamp(1.2rem, 2.15vw, 1.85rem); max-width: none; margin-top: .25rem; }
-.unit-slide--location:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--orange); text-underline-offset: .25em; }
+.unit-slide--location .unit-slide-label h3 {
+  font-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  max-width: none;
+  margin-top: .25rem;
+  transition: color var(--button-fade);
+}
 .unit-photo-note, .tile-media figcaption, .unit-page-photo figcaption { font: 400 .78rem/1.35 var(--body); color: var(--sub); }
 .unit-photo-note, .tile-media figcaption { position: absolute; z-index: 1; inset: auto auto .65rem .65rem; padding: .35rem .56rem; background: var(--paper); }
 .tile-media { position: relative; }
@@ -1186,11 +1190,13 @@ dl.program-meta { margin: 0; }
   color: var(--ink);
   font-size: 1rem;
   opacity: var(--action-active, 0);
-  transition: opacity var(--button-fade);
+  transition: opacity var(--button-fade), color var(--button-fade);
   pointer-events: none;
 }
+.unit-slide--location:focus-visible :is(h3, .unit-slide-action) { color: var(--orange); }
 @media (hover: hover) and (pointer: fine) {
   .network-track:not([data-rail-dragging]) .unit-slide:hover { --action-active: 1; }
+  .network-track:not([data-rail-dragging]) .unit-slide--location:hover :is(h3, .unit-slide-action) { color: var(--orange); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
