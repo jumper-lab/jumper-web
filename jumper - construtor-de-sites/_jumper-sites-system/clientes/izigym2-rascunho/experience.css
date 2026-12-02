@@ -367,12 +367,15 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 .plan-card-top h3 span { color: var(--sub); font-size: .72em; }
 .plan-card--prime .plan-card-top h3 span { color: var(--sand); }
 .plan-offer {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: .27rem .65rem;
+  border-radius: 99px;
   background: var(--sand);
   color: var(--ink);
-  padding: .28rem .61rem;
-  border-radius: 99px;
   font-size: .78rem;
   line-height: 1.35;
+  letter-spacing: .015em;
 }
 .plan-card-summary { margin-top: .78rem; line-height: 1.52; min-height: 3.05em; }
 .plan-card-rate {
@@ -1061,11 +1064,7 @@ dl.program-meta { margin: 0; }
   mask-image: radial-gradient(ellipse at right top, #000 10%, transparent 74%);
 }
 .plan-studio .plan-card--prime::after { content: none; }
-.plan-studio .plan-offer {
-  margin-top: .5rem;
-  background: var(--sand);
-  color: var(--ink);
-}
+.plan-studio .plan-offer { margin-block-start: .55rem; }
 .plan-studio .plan-card-top { min-height: 2.65rem; gap: .3rem; flex-wrap: nowrap; }
 .plan-studio .plan-card-top h3 { font-weight: 400; line-height: 1.1; }
 .plan-studio .plan-card-summary { color: var(--sub); }
