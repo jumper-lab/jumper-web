@@ -743,6 +743,7 @@ dl.program-meta { margin: 0; }
   gap: clamp(.7rem, 1.45vw, 1.12rem);
   font-size: clamp(1rem, 1.26vw, 1.22rem);
   line-height: 1.42;
+  transition: none;
 }
 .home-faq .faq details > summary::after { content: none; }
 .home-faq .faq summary:focus-visible {
