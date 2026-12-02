@@ -568,8 +568,8 @@ html { scroll-padding-top: 7.25rem; }
 }
 @media (hover: hover) and (pointer: fine) {
   .contact-float:hover {
-    background-color: rgb(255 255 255 / .74);
-    border-color: rgb(48 43 39 / .3);
+    background-color: rgb(255 255 255 / .82);
+    border-color: var(--orange);
   }
 }
 
