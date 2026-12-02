@@ -40,7 +40,10 @@
   --button-fade: .28s ease-in-out;
   --section-space: clamp(2rem, 4.25vw, 4rem);
   --control-fill: #e2d5c2;
-  --photo-control-fill: color-mix(in srgb, var(--control-fill) 94%, transparent);
+  --photo-primary-fill: color-mix(in srgb, var(--paper) 77%, transparent);
+  --photo-control-fill: color-mix(in srgb, var(--sand) 77%, transparent);
+  --photo-hover-fill: rgb(255 208 177 / .85);
+  --photo-pressed-fill: color-mix(in srgb, var(--control-hover-light) 91%, transparent);
   --control-hover-light: #f6ba95;
   --control-pressed-light: #eeaa84;
   --control-hover-dark: color-mix(in srgb, var(--orange) 86%, var(--ink));

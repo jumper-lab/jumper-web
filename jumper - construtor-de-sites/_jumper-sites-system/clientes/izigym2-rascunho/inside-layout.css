@@ -45,13 +45,6 @@
   color: var(--paper);
   font-size: clamp(1rem, 1.8vw, 1.26rem);
 }
-.inside-cover .button--primary {
-  --button-hover-fill: var(--control-hover-light);
-  --button-pressed-fill: var(--control-pressed-light);
-  color: var(--ink);
-  background: var(--paper);
-}
-.inside-cover .button--outline { background: var(--photo-control-fill); }
 .inside-cover :focus-visible { outline-color: var(--paper); }
 .inside-cover p.inside-cover-credit {
   position: absolute;

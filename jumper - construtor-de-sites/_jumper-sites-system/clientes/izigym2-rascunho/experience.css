@@ -24,8 +24,8 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 .brand img:first-child { opacity: var(--brand-ink-opacity, 1); }
 .brand .brand-on-photo { opacity: var(--brand-photo-opacity, 0); }
 .header-cta {
-  --button-hover-fill: var(--control-hover-light);
-  --button-pressed-fill: var(--control-pressed-light);
+  --button-hover-fill: var(--header-hover-fill, var(--control-hover-light));
+  --button-pressed-fill: var(--header-pressed-fill, var(--control-pressed-light));
   min-height: 2rem;
   padding: .4rem .9rem;
   font-size: .81rem;
@@ -41,6 +41,8 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
   .page-home .site-header:not(.has-scrolled, :has(.mobile-menu[open])) {
     --header-background: transparent;
     --header-control-fill: var(--photo-control-fill);
+    --header-hover-fill: var(--photo-hover-fill);
+    --header-pressed-fill: var(--photo-pressed-fill);
     --header-shadow: 0 5px 24px transparent;
     --header-text: var(--paper);
     --header-current: var(--orange);
@@ -57,12 +59,12 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 }
 .header-inner .menu-toggle:focus-visible,
 .header-inner .mobile-menu[open] .menu-toggle {
-  background-color: var(--control-hover-light);
+  background-color: var(--header-hover-fill, var(--control-hover-light));
 }
 @media (hover: hover) and (pointer: fine) {
-  .header-inner .menu-toggle:hover { background-color: var(--control-hover-light); }
+  .header-inner .menu-toggle:hover { background-color: var(--header-hover-fill, var(--control-hover-light)); }
 }
-.header-inner .menu-toggle:active { background-color: var(--control-pressed-light); }
+.header-inner .menu-toggle:active { background-color: var(--header-pressed-fill, var(--control-pressed-light)); }
 .main-nav > a {
   color: var(--header-text, var(--ink));
   text-shadow: var(--header-text-shadow, 0 1px 8px transparent);
@@ -150,7 +152,17 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 .hero-line--accent { color: var(--orange); font-weight: 500; }
 .scene-description { max-width: 35ch; margin-top: .85rem; font-size: clamp(1rem, 1.32vw, 1.18rem); line-height: 1.5; }
 .scene-copy .actions { margin-top: 1.35rem; }
-:is(.scene-copy, .event-copy) .button--outline { color: var(--ink); background: var(--photo-control-fill); }
+:is(.scene-copy, .event-copy, .inside-cover) .button {
+  --button-hover-fill: var(--photo-hover-fill);
+  --button-pressed-fill: var(--photo-pressed-fill);
+  color: var(--ink);
+}
+:is(.scene-copy, .event-copy, .inside-cover) :is(.button--primary, .button--light) {
+  background-color: var(--photo-primary-fill);
+}
+:is(.scene-copy, .event-copy, .inside-cover) .button--outline {
+  background-color: var(--photo-control-fill);
+}
 .scene-copy :focus-visible { outline-color: var(--sand); }
 .event-scene :focus-visible { outline-color: var(--sand); }
 
