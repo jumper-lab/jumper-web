@@ -1,0 +1,38 @@
+.has-scroll-motion .footer-main > * {
+  opacity: calc(.9 + var(--footer-arrival) * .1);
+}
+.has-scroll-motion .footer-main > :focus-within { opacity: 1; }
+.footer-main { --footer-link-accent: #a83203; }
+
+.scene-copy { isolation: isolate; }
+.scene-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: -2.75rem;
+  inset-inline-start: calc(-1 * var(--gutter));
+  inline-size: min(100vw, 61rem);
+  background: linear-gradient(90deg, rgb(10 8 6 / .73) 56%, rgb(10 8 6 / .48) 75%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 82%, transparent);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .scene-copy::before { background: rgb(10 8 6 / .73); }
+}
+
+:is(.main-nav, .mobile-nav) > a:focus-visible { outline-width: 2px; }
+
+html { scroll-padding-block-end: 5rem; }
+:where(main, .site-footer) :focus-visible { scroll-margin-block: .5rem; }
+
+@media (max-height: 460px) {
+  .cookie-banner { max-block-size: 42vh; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight; }
+  :is(.main-nav, .mobile-nav) > a:focus-visible { outline-color: Highlight; }
+  .cookie-banner, .cookie-dialog { border-color: CanvasText; }
+  .contact-float { forced-color-adjust: none; }
+  .contact-float:focus-visible { outline-color: Highlight; }
+}
