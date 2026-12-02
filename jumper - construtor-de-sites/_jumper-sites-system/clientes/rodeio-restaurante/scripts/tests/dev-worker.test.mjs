@@ -111,7 +111,7 @@ test('IZI desenvolvimento2 serve subrotas, assets e 404 sob o mesmo prefixo', as
     assert.equal(response.status, status);
     assert.equal(response.headers.get('X-Jumper-Worker'), 'jumper-hoster-dev');
     assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
-    assert.equal(response.headers.get('Cache-Control'), path.endsWith('.js') ? 'max-age=60' : 'no-store, max-age=0');
+    assert.equal(response.headers.get('Cache-Control'), path.endsWith('.js') ? 'max-age=60' : 'no-store, max-age=0, no-transform');
     assert.equal(await response.text(), body);
   }
   assert.equal(isDevelopmentRequest(new URL(`${iziOrigin}/izigym20/`)), false);

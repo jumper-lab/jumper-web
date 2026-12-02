@@ -46,7 +46,8 @@ export async function fetchIzigym2(request, assets) {
   const headers = new Headers(response.headers);
   headers.set('X-Robots-Tag', 'noindex, nofollow');
   if (headers.get('Content-Type')?.includes('text/html')) {
-    headers.set('Cache-Control', 'no-store, max-age=0');
+    // Prevent the zone from attaching automatic measurement to preview HTML.
+    headers.set('Cache-Control', 'no-store, max-age=0, no-transform');
   }
   return new Response(response.body, {
     status: response.status, statusText: response.statusText, headers,
