@@ -72,8 +72,7 @@
 .legal-guide-topic .actions { margin-block-start: 1rem; }
 .legal-guide-topic + .legal-guide-topic,
 .legal-guide-related {
-  margin-block-start: clamp(1.5rem, 3.8vw, 3rem);
-  padding-block-start: clamp(1.25rem, 3vw, 2.5rem);
+  margin-block-start: clamp(1.6rem, 3.2vw, 2.8rem);
 }
 .legal-guide-related { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; }
 

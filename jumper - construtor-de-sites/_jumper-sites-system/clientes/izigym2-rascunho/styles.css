@@ -38,8 +38,11 @@
   --orange: #dc4405;
   --button: var(--ink);
   --button-fade: .28s ease-in-out;
-  --control-fill: color-mix(in srgb, var(--sand) 76%, var(--paper));
+  --section-space: clamp(2rem, 4.25vw, 4rem);
+  --control-fill: #e2d5c2;
+  --photo-control-fill: color-mix(in srgb, var(--control-fill) 94%, transparent);
   --action-hover: color-mix(in srgb, var(--orange) 86%, var(--ink));
+  --action-active: #882a03;
   --button-color-transition: background-color var(--button-fade), color var(--button-fade);
   --line: color-mix(in srgb, var(--ink) 17%, var(--paper));
   --dark: var(--ink);
@@ -77,7 +80,7 @@ button { cursor: pointer; }
 .dark :focus-visible, .home-plans :focus-visible { outline-color: var(--sand); }
 .shell { width: calc(100% - 2 * var(--gutter)); margin-inline: auto; }
 .fragment-alias { display: block; height: 0; }
-.section { padding-block: clamp(4rem, 8.2vw, 8.5rem); }
+.section { padding-block: var(--section-space); }
 .eyebrow {
   font-family: var(--label);
   font-weight: 500;
@@ -126,6 +129,10 @@ button { cursor: pointer; }
     color: var(--paper);
   }
 }
+.button:is(.button--primary, .button--outline, .button--secondary, .button--light):not(:disabled):active {
+  background-color: var(--action-active);
+  color: var(--paper);
+}
 .muted { color: var(--sub); }
 
 .skip { position: fixed; top: .8rem; left: .8rem; z-index: 50; padding: .7rem 1rem; background: var(--paper); transform: translateY(-180%); }
@@ -160,8 +167,8 @@ button { cursor: pointer; }
 }
 .menu-toggle { display: none; justify-self: end; }
 
-.section-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .62fr); align-items: end; gap: 2rem 3rem; margin-bottom: clamp(1.75rem, 4vw, 3.8rem); }
-.section-head .eyebrow, .home-faq .eyebrow { margin-bottom: 1.05rem; }
+.section-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .62fr); align-items: end; gap: 1.35rem 2.5rem; margin-bottom: clamp(1.2rem, 2.25vw, 2rem); }
+.section-head .eyebrow, .home-faq .eyebrow { margin-bottom: .68rem; }
 .section-head > p:last-child { max-width: 27rem; padding-bottom: .15rem; font-size: clamp(1rem, 1.45vw, 1.28rem); }
 .section-head h2 { text-wrap: initial; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(1.75rem, 5vw, 5rem); }
@@ -185,7 +192,7 @@ button { cursor: pointer; }
   grid-template-columns: minmax(0, 1.7fr) minmax(0, .9fr) minmax(0, 1fr) auto;
   gap: 2rem clamp(1rem, 4vw, 4.5rem);
   align-items: start;
-  padding-block: clamp(2.75rem, 6vw, 5.75rem) clamp(2.2rem, 4.8vw, 4.75rem);
+  padding-block: var(--section-space) clamp(1.65rem, 3.5vw, 3rem);
 }
 .footer-main .eyebrow { color: var(--sub); font-size: .73rem; margin-bottom: .42rem; }
 .footer-handle {
@@ -212,7 +219,7 @@ button { cursor: pointer; }
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: color-mix(in srgb, var(--sand) 90%, var(--ink));
+  background-color: var(--control-fill);
   transition: var(--button-color-transition);
 }
 .footer-back:is(:hover, :focus-visible) span {
@@ -282,9 +289,10 @@ button { cursor: pointer; }
 .chip[aria-pressed="true"] { color: var(--paper); background: var(--dark); }
 @media (hover: hover) and (pointer: fine) {
   .chip[aria-pressed="false"]:hover { background: var(--action-hover); color: var(--paper); }
-  .chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--dark) 83%, black); }
+  .chip[aria-pressed="true"]:hover { background: var(--action-hover); }
 }
-.comparison-wrap { overflow-x: auto; margin-block: 2rem; }
+.chip[aria-pressed]:active { background-color: var(--action-active); color: var(--paper); }
+.comparison-wrap { overflow-x: auto; margin-block: 1.25rem; }
 .comparison { width: 100%; border-collapse: collapse; }
 .comparison th, .comparison td { text-align: left; padding: .85rem; vertical-align: top; }
 .comparison th { font-weight: 600; }
@@ -345,7 +353,7 @@ button { cursor: pointer; }
     color-mix(in srgb, var(--sand) 88%, transparent) var(--copy-edge),
     transparent max(61%, calc(var(--copy-edge) + 10rem)));
 }
-.expansion-inner { padding-block: clamp(3.5rem, 7vw, 7rem); }
+.expansion-inner { padding-block: clamp(2.5rem, 5.25vw, 5rem); }
 .expansion-inner h2 { max-width: 12ch; margin-block: .8rem 1rem; text-wrap: initial; }
 .expansion-inner > div > p:not(.eyebrow) { max-width: 32ch; font-size: 1.15rem; margin-bottom: 1.35rem; }
 main:not(:has(.hero)) .section-head { grid-template-columns: 1fr; }

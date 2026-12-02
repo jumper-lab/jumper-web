@@ -45,11 +45,8 @@
   color: var(--paper);
   font-size: clamp(1rem, 1.8vw, 1.26rem);
 }
-.inside-cover :is(.button--primary, .button--outline) {
-  color: var(--paper);
-}
 .inside-cover .button--primary { color: var(--ink); background: var(--paper); }
-.inside-cover .button--outline { background: rgb(15 13 11 / .62); }
+.inside-cover .button--outline { background: var(--photo-control-fill); }
 .inside-cover :focus-visible { outline-color: var(--paper); }
 .inside-cover p.inside-cover-credit {
   position: absolute;
@@ -64,7 +61,6 @@
 }
 
 .page-inner #lista-planos { background: color-mix(in srgb, var(--sand) 38%, var(--paper)); }
-.page-inner #lista-planos .plan-card { min-block-size: 26rem; }
 .page-inner #lista-planos .plan-card-action { inline-size: 100%; }
 .page-inner #comparativo .comparison-wrap {
   border-radius: .65rem;

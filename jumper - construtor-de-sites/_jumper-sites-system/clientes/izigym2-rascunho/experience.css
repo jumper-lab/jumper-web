@@ -1,4 +1,4 @@
-html { scroll-padding-top: 7.25rem; }
+html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
 
 .site-header {
   position: fixed;
@@ -29,7 +29,7 @@ html { scroll-padding-top: 7.25rem; }
   white-space: nowrap;
   font-weight: 400;
   background-color: var(--header-control-fill, var(--control-fill));
-  color: var(--header-text, var(--ink));
+  color: var(--ink);
 }
 .header-inner :is(.brand, .menu-toggle, .header-cta):focus-visible {
   outline-color: var(--header-focus, var(--ink));
@@ -37,7 +37,7 @@ html { scroll-padding-top: 7.25rem; }
 @media (scripting: enabled) {
   .page-home .site-header:not(.has-scrolled, :has(.mobile-menu[open])) {
     --header-background: transparent;
-    --header-control-fill: rgb(23 17 13 / .62);
+    --header-control-fill: var(--photo-control-fill);
     --header-shadow: 0 5px 24px transparent;
     --header-text: var(--paper);
     --header-accent: #ffc3a1;
@@ -48,16 +48,18 @@ html { scroll-padding-top: 7.25rem; }
   }
 }
 .header-inner .menu-toggle {
-  color: var(--header-text, var(--ink));
+  color: var(--ink);
   background-color: var(--header-control-fill, var(--control-fill));
 }
-.header-inner .menu-toggle:focus-visible {
+.header-inner .menu-toggle:focus-visible,
+.header-inner .mobile-menu[open] .menu-toggle {
   background-color: var(--action-hover);
   color: var(--paper);
 }
 @media (hover: hover) and (pointer: fine) {
   .header-inner .menu-toggle:hover { background-color: var(--action-hover); color: var(--paper); }
 }
+.header-inner .menu-toggle:active { background-color: var(--action-active); color: var(--paper); }
 .main-nav > a {
   color: var(--header-text, var(--ink));
   text-shadow: var(--header-text-shadow, 0 1px 8px transparent);
@@ -145,7 +147,7 @@ html { scroll-padding-top: 7.25rem; }
 .hero-line--accent { color: var(--orange); font-weight: 500; }
 .scene-description { max-width: 35ch; margin-top: .85rem; font-size: clamp(1rem, 1.32vw, 1.18rem); line-height: 1.5; }
 .scene-copy .actions { margin-top: 1.35rem; }
-:is(.scene-copy, .event-copy) .button--outline { color: var(--paper); background: rgb(23 17 13 / .62); }
+:is(.scene-copy, .event-copy) .button--outline { color: var(--ink); background: var(--photo-control-fill); }
 .scene-copy :focus-visible { outline-color: var(--sand); }
 .event-scene :focus-visible { outline-color: var(--sand); }
 
@@ -162,7 +164,6 @@ html { scroll-padding-top: 7.25rem; }
 @keyframes header-arrive { from { transform: translateY(-8px); opacity: .62; } to { transform: none; opacity: 1; } }
 @keyframes line-arrive { from { translate: 0 104%; } to { translate: none; } }
 
-.network { padding-block-start: clamp(3.1rem, 5.4vw, 5.25rem); padding-block-end: clamp(3.5rem, 7vw, 6.8rem); }
 .network-head { grid-template-columns: minmax(0, 1fr) auto; }
 .city-choices { display: flex; flex-wrap: wrap; gap: .55rem; }
 .city-choices .button { gap: .5rem; }
@@ -207,6 +208,7 @@ html { scroll-padding-top: 7.25rem; }
 @media (hover: hover) and (pointer: fine) {
   .rail-controls button:not([aria-disabled="true"]):hover { background: var(--orange); color: var(--paper); }
 }
+.rail-controls button:not([aria-disabled="true"]):active { background: var(--action-active); color: var(--paper); }
 .rail-controls button[aria-disabled="true"] { opacity: .43; cursor: default; }
 .chevron { width: .46rem; height: .46rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
 .chevron--back { transform: rotate(-135deg); }
@@ -235,8 +237,8 @@ html { scroll-padding-top: 7.25rem; }
 }
 
 
-.performance-head .eyebrow, .plan-studio .eyebrow, .event-copy .eyebrow { margin-bottom: 1.1rem; }
-.performance-head { margin-bottom: clamp(1.6rem, 3.1vw, 3rem); }
+.performance-head .eyebrow, .plan-studio .eyebrow, .event-copy .eyebrow { margin-bottom: .7rem; }
+.performance-head { margin-bottom: clamp(1.2rem, 2.25vw, 2rem); }
 .performance-head h2 { font-size: clamp(2rem, 3.25vw, 3.45rem); }
 .performance-head h2, .plan-studio h2, .event-copy h2 { text-wrap: initial; }
 .performance-switch {
@@ -374,8 +376,8 @@ html { scroll-padding-top: 7.25rem; }
   display: grid;
   align-content: start;
   gap: .4rem;
-  margin-top: 1.55rem;
-  padding-block: 1rem 1.05rem;
+  margin-top: .85rem;
+  padding-block: .55rem .75rem;
 }
 .plan-card-price {
   display: flex;
@@ -483,6 +485,7 @@ html { scroll-padding-top: 7.25rem; }
   .mobile-enrollment > .button {
     width: 100%;
     min-height: 3rem;
+    background-color: #a83203;
     pointer-events: auto;
     box-shadow: 0 4px 18px rgb(32 25 15 / .22);
   }
@@ -533,7 +536,7 @@ html { scroll-padding-top: 7.25rem; }
   padding: 0;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  background-color: rgb(255 255 255 / .56);
+  background-color: rgb(255 255 255 / .7);
   box-shadow: 0 3px 12px rgb(0 0 0 / .19);
 }
 .contact-glyph {
@@ -548,9 +551,10 @@ html { scroll-padding-top: 7.25rem; }
 }
 @media (hover: hover) and (pointer: fine) {
   .contact-float:hover {
-    background-color: color-mix(in srgb, var(--orange) 23%, var(--paper));
+    background-color: color-mix(in srgb, var(--orange) 19%, var(--paper));
   }
 }
+.contact-float:active { background-color: var(--control-fill); }
 
 .unit-photo-rail .unit-slide--photo { color: var(--sand); background: #3c3027; }
 .unit-tour { background: var(--sand); }
@@ -711,8 +715,8 @@ dl.program-meta { margin: 0; }
 
 .home-faq .faq summary {
   --faq-accent: color-mix(in srgb, var(--orange) 76%, var(--ink));
-  min-height: 3.75rem;
-  padding: .7rem .6rem;
+  min-height: 3.25rem;
+  padding: .48rem .6rem;
   gap: 1.12rem;
   font-size: clamp(1rem, 1.26vw, 1.22rem);
   line-height: 1.42;
@@ -854,7 +858,7 @@ dl.program-meta { margin: 0; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.1rem 2.5rem;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(1.9rem, 3.5vw, 3.5rem);
 }
 .home-close-inner h2 { font-size: clamp(1.85rem, 3.1vw, 3.25rem); }
 @media (prefers-reduced-motion: no-preference) {
@@ -976,7 +980,6 @@ dl.program-meta { margin: 0; }
 
 .plan-studio {
   background: color-mix(in srgb, var(--sand) 42%, var(--paper));
-  padding-block: clamp(3.8rem, 7vw, 7rem);
 }
 .plan-unit-field { display: grid; gap: .3rem; min-width: 0; max-width: 100%; }
 .plan-unit-field > span:first-child { font-size: .83rem; color: var(--sub); }
@@ -1044,15 +1047,14 @@ dl.program-meta { margin: 0; }
   background: var(--sand);
   color: var(--ink);
 }
-.plan-studio .plan-card-top { min-height: 3.6rem; gap: .3rem; flex-wrap: nowrap; }
+.plan-studio .plan-card-top { min-height: 2.65rem; gap: .3rem; flex-wrap: nowrap; }
 .plan-studio .plan-card-top h3 { font-weight: 400; line-height: 1.1; }
 .plan-studio .plan-card-summary { color: var(--sub); }
 .plan-studio .plan-card--prime .plan-card-summary { color: var(--sand); }
 .plan-studio .plan-location {
   font: 500 .83rem/1.45 var(--display);
   letter-spacing: .035em;
-  padding-top: 1.2rem;
-  margin: .9rem 0 .4rem;
+  margin: 1rem 0 .4rem;
 }
 .plan-studio .plan-card-rate { padding: 0; margin: 0; }
 .plan-studio .plan-card-price .plan-period { color: inherit; }
@@ -1070,8 +1072,7 @@ dl.program-meta { margin: 0; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .75rem 2rem;
-  margin-top: clamp(1.25rem, 2vw, 2rem);
-  padding-top: 1rem;
+  margin-top: clamp(.85rem, 1.5vw, 1.5rem);
   font-size: .88rem;
   color: var(--sub);
 }

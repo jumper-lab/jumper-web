@@ -62,7 +62,6 @@
   gap: 1rem clamp(1rem, 3vw, 2rem);
   margin-block-start: clamp(1.35rem, 3vw, 2.3rem);
 }
-.franchise-support-grid article { padding-block-start: .9rem; }
 .franchise-support-grid p { margin-block-start: .5rem; color: var(--sub); }
 .franchise-interest {
   position: relative;
