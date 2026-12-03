@@ -1,19 +1,16 @@
-.page-inner main {
-  padding-block-start: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.2rem);
-}
 .page-inner .inside-cover {
   position: relative;
   display: grid;
   align-items: end;
-  min-block-size: clamp(27rem, 68svh, 47rem);
+  min-block-size: 100vh;
+  min-block-size: 100svh;
   isolation: isolate;
-  padding-block: clamp(4.5rem, 8vw, 8rem) clamp(2.75rem, 7vw, 6rem);
+  padding-block: max(var(--header-clearance), clamp(4.5rem, 8vw, 8rem)) clamp(2.75rem, 7vw, 6rem);
   overflow: clip;
   background: var(--ink);
   color: var(--paper);
 }
 .page-inner .inside-cover--compact {
-  min-block-size: clamp(22rem, 53svh, 35rem);
   padding-block-end: clamp(2.25rem, 4vw, 4rem);
 }
 .inside-cover-media,
@@ -53,8 +50,8 @@
 }
 .inside-cover :focus-visible { outline-color: var(--paper); }
 @media (width < 1180px) {
-  .page-inner main {
-    padding-block-start: calc(clamp(.65rem, 1.5vw, 1.25rem) + 2.95rem);
+  .page-inner .inside-cover {
+    padding-block-end: calc(4.65rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -92,11 +89,7 @@
 .unit-overview--single { grid-template-columns: minmax(0, 42rem); }
 
 @media (max-width: 760px) {
-  .page-inner .inside-cover {
-    min-block-size: clamp(24rem, 59svh, 32rem);
-    padding-block: 4.35rem 3rem;
-  }
-  .page-inner .inside-cover--compact { min-block-size: 21rem; }
+  .page-inner .inside-cover { padding-block-start: var(--header-clearance); }
   .inside-cover-media::after {
     background:
       linear-gradient(0deg, rgb(19 16 13 / .56), rgb(19 16 13 / .35) 34%, rgb(19 16 13 / .12) 69%, transparent),

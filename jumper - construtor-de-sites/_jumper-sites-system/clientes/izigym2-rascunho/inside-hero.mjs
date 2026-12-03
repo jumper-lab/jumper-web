@@ -3,9 +3,7 @@ import { coverImageSizes, imageAttributes } from './media.mjs';
 export function renderInsideHero({
   image, label, title, description, actions = '', position = 'center', alt = '', compact = false,
 }) {
-  const portraitHeight = compact ? '21rem' : 'clamp(24rem, 59svh, 32rem)';
-  const wideHeight = compact ? 'clamp(22rem, 53svh, 35rem)' : 'clamp(27rem, 68svh, 47rem)';
-  const sizes = `(max-width: 760px) ${coverImageSizes(image, portraitHeight, 1.05)}, ${coverImageSizes(image, wideHeight, 1.05)}`;
+  const sizes = coverImageSizes(image, '100svh', 1.1);
   return `<section class="inner-hero inside-cover${compact ? ' inside-cover--compact' : ''}" aria-labelledby="inside-cover-title" data-hero-image="${image}"
     style="--inside-cover-focus: ${position}">
     <div class="inside-cover-media">
