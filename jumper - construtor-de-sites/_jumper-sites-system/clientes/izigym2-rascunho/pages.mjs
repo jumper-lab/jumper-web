@@ -206,7 +206,7 @@ function unitPage(slug) {
     : "";
 
   return renderInsideHero({
-    image: unit.image, alt: unit.alt, credit: unit.railNote,
+    image: unit.heroImage ?? unit.image, alt: unit.alt, credit: unit.railNote,
     position: slug === "parque-10-de-novembro" ? "center 63%" : "center",
     label: unit.location, title: unit.name, description: unit.summary,
     actions: instagram + enroll + directions,

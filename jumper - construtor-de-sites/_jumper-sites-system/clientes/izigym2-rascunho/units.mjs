@@ -11,7 +11,7 @@ export const units = [
     status: 'open',
     summary: 'Musculação, cardio e aulas coletivas na Rua Cerro Corá.',
     image: 'alto.webp',
-    imageSize: [1440, 1080],
+    imageSize: [2400, 1800],
     alt: 'Área de treino da IZI Gym Alto de Pinheiros',
     address: {
       street: 'Rua Cerro Corá, 2235',
@@ -68,6 +68,7 @@ export const units = [
     status: 'pending',
     summary: 'Conheça a localização da IZI na Avenida Djalma Batista e acompanhe as novidades da rede em Manaus.',
     image: 'djalma-institucional.webp',
+    heroImage: 'banner-djalma.webp',
     imageSize: [700, 600],
     alt: 'Halteres em uma imagem institucional da rede IZI Gym',
     note: 'Imagem institucional da rede IZI Gym',

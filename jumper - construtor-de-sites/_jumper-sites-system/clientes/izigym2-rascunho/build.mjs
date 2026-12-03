@@ -162,7 +162,7 @@ for (const route of includedRoutes) {
 }
 
 const notFound = `<main id="conteudo" tabindex="-1">${renderInsideNavigation(notFoundRoute)}${renderInsideHero({
-  image: 'tour-poster.webp', compact: true, label: 'IZI Gym',
+  image: 'banner-nao-encontrada.webp', compact: true, label: 'IZI Gym',
   title: 'Página não encontrada',
   description: 'Encontre as informações da rede pelo início, pelos planos ou pelas unidades.',
   actions: '<a class="button button--primary" href="./index.html">Voltar ao início</a>'

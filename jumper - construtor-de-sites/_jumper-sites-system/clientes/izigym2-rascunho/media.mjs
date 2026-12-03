@@ -7,22 +7,24 @@ const dimensions = {
   'strength.webp': [1800, 1350],
   'group.webp': [1000, 1333],
   'training.webp': [1000, 1332],
-  'alto-gallery.webp': [666, 1000],
-  'galeria-cardio.webp': [1152, 864],
-  'galeria-cycle.webp': [1152, 864],
+  'alto-gallery.webp': [1200, 1800],
+  'galeria-cardio.webp': [1800, 1350],
+  'galeria-cycle.webp': [1800, 1350],
   'galeria-equipamentos.webp': [768, 1152],
   'tour-poster.webp': [800, 450],
-  'banner-unidades.webp': [1800, 1350],
-  'banner-glp1.webp': [967, 1450],
+  'banner-unidades.webp': [2200, 1650],
+  'banner-djalma.webp': [1200, 800],
+  'banner-nao-encontrada.webp': [1800, 1350],
+  'banner-glp1.webp': [1200, 1800],
   'banner-franquias.webp': [1440, 1213],
-  'banner-termos.webp': [967, 1450],
-  'banner-regulamentos.webp': [967, 1450],
+  'banner-termos.webp': [1200, 1800],
+  'banner-regulamentos.webp': [1200, 1800],
   'banner-editorial.webp': [1440, 1218],
 };
 
 const variants = {
   'hero.webp': [1280],
-  'alto.webp': [480, 800, 960],
+  'alto.webp': [480, 800, 960, 1440],
   'parque-10.webp': [480, 800],
   'djalma-institucional.webp': [480],
   'community.webp': [800, 1200],
@@ -34,6 +36,8 @@ const variants = {
   'galeria-cycle.webp': [480, 800],
   'galeria-equipamentos.webp': [480],
   'banner-unidades.webp': [640, 1100],
+  'banner-djalma.webp': [640],
+  'banner-nao-encontrada.webp': [800],
   'banner-glp1.webp': [640],
   'banner-franquias.webp': [640, 1100],
   'banner-termos.webp': [640],
@@ -43,6 +47,15 @@ const variants = {
 
 // Account for the extra source width needed by object-fit: cover on these slots.
 export const railImageSizes = '(max-width: 560px) min(93vw, 32rem), clamp(25rem, 40vw, 50rem)';
+
+// A cover can need more source pixels than the element's width, especially in portrait.
+export function coverImageSizes(image, height, scale = 1) {
+  const size = dimensions[image];
+  if (!size) return '100vw';
+
+  const factor = (size[0] / size[1] * scale).toFixed(3);
+  return `max(${Math.round(scale * 100)}vw, calc(${height} * ${factor}))`;
+}
 
 export function imageAttributes(image, sizes) {
   const source = `./assets/${image}`;

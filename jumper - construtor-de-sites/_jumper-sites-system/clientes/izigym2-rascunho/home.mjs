@@ -1,7 +1,7 @@
 import { renderInsideHome } from './inside-home.mjs';
 import { renderPlanCards, renderPlanUnitField } from './plans.mjs';
 import { actionIcon } from './icons.mjs';
-import { imageAttributes, railImageSizes } from './media.mjs';
+import { coverImageSizes, imageAttributes, railImageSizes } from './media.mjs';
 import { altoSlug, units } from './units.mjs';
 
 const alto = units.find(unit => unit.slug === altoSlug);
@@ -69,18 +69,18 @@ export const home = `
       <div class="scene-slides" data-hero-slides>
         <picture class="scene-slide" data-hero-current>
           <source media="(max-aspect-ratio: 4/5)" width="910" height="1133"
-            srcset="./assets/hero-portrait-640.webp 640w, ./assets/hero-portrait-910.webp 910w" sizes="max(100vw, 80svh)">
-          <img class="scene-image" ${imageAttributes('hero.webp', 'max(100vw, 150svh)')} fetchpriority="high"
+            srcset="./assets/hero-portrait-640.webp 640w, ./assets/hero-portrait-910.webp 910w" sizes="max(111vw, 89vh)">
+          <img class="scene-image" ${imageAttributes('hero.webp', coverImageSizes('hero.webp', '100vh', 1.11))} fetchpriority="high"
             alt="Pessoas se alongam com os braços erguidos durante uma aula coletiva">
         </picture>
         <template>
           <picture class="scene-slide scene-slide--strength" aria-hidden="true">
-            <img class="scene-image" ${imageAttributes('strength.webp', 'max(100vw, 134svh)')} fetchpriority="low" decoding="async" alt="">
+            <img class="scene-image" ${imageAttributes('strength.webp', coverImageSizes('strength.webp', '100vh', 1.11))} fetchpriority="low" decoding="async" alt="">
           </picture>
         </template>
         <template>
           <picture class="scene-slide scene-slide--cycle" aria-hidden="true">
-            <img class="scene-image" ${imageAttributes('group.webp', 'max(100vw, 75svh)')} fetchpriority="low" decoding="async" alt="">
+            <img class="scene-image" ${imageAttributes('group.webp', coverImageSizes('group.webp', '100vh', 1.11))} fetchpriority="low" decoding="async" alt="">
           </picture>
         </template>
       </div>
@@ -156,7 +156,7 @@ export const home = `
   </section>
 
   <section class="event-scene" data-scroll-scene="event" aria-labelledby="titulo-eventos">
-    <img ${imageAttributes('community.webp', 'max(100vw, 49rem)')} alt="Grupo reunido na academia, sorrindo diante da câmera" loading="lazy" decoding="async">
+    <img ${imageAttributes('community.webp', coverImageSizes('community.webp', 'clamp(28rem, 57vw, 59rem)', 1.11))} alt="Grupo reunido na academia, sorrindo diante da câmera" loading="lazy" decoding="async">
     <div class="event-scrim"></div>
     <div class="shell event-copy" data-reveal>
       <p class="eyebrow">IZI Move · IZI Run</p>

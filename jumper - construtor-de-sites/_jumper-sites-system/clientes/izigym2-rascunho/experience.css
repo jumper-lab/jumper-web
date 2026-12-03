@@ -179,12 +179,10 @@ html { scroll-padding-top: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.75rem); }
   border-radius: 50%;
   color: var(--icon-ink);
   background-color: var(--photo-primary-fill);
-  transition: background-color var(--button-fade);
+  opacity: 0;
+  pointer-events: none;
 }
-.scene-toggle:focus-visible { outline-color: var(--sand); }
-@media (hover: hover) and (pointer: fine) {
-  .scene-toggle:hover { background-color: var(--photo-hover-fill); }
-}
+.scene-toggle:focus-visible { opacity: 1; outline-color: var(--sand); }
 @media (width < 1180px) {
   .scene-toggle {
     inset-inline-end: max(var(--gutter), env(safe-area-inset-right));

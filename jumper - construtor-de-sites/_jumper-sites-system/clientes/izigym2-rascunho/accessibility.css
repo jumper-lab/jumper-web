@@ -9,15 +9,17 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset-block: -2.75rem;
+  inset-block: -3.5rem;
   inset-inline-start: calc(-1 * var(--gutter));
-  inline-size: min(100vw, 61rem);
-  background: linear-gradient(90deg, rgb(10 8 6 / .73) 56%, rgb(10 8 6 / .48) 75%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 82%, transparent);
+  inline-size: min(100vw, 58rem);
+  background: linear-gradient(90deg, rgb(10 8 6 / .5) 26%, rgb(10 8 6 / .32) 57%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 64%, transparent);
   pointer-events: none;
 }
 @media (max-width: 700px) {
-  .scene-copy::before { background: rgb(10 8 6 / .73); }
+  .scene-copy::before {
+    background: linear-gradient(90deg, rgb(10 8 6 / .46) 34%, rgb(10 8 6 / .3) 64%, transparent);
+  }
 }
 
 :is(.main-nav, .mobile-nav) > a:focus-visible { outline-width: 2px; }
