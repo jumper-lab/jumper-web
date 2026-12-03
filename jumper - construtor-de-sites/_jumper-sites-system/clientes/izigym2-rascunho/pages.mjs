@@ -1,4 +1,6 @@
-import { planSelectionHref, renderPlanCards, renderPlanUnitField, planNote, plans } from "./plans.mjs";
+import { renderInsideHero } from "./inside-hero.mjs";
+import { planSelectionHref, renderPlanStudio, plans } from "./plans.mjs";
+import { renderFaqSection } from "./faq.mjs";
 import { altoSlug, units } from "./units.mjs";
 import { renderEvents } from "./events.mjs";
 import { renderProtocols } from "./protocols.mjs";
@@ -6,7 +8,6 @@ import { renderLegal } from "./legal.mjs";
 import { renderEditorial } from "./editorial.mjs";
 import { renderMeasurement } from "./measurement.mjs";
 import { imageAttributes, railImageSizes } from "./media.mjs";
-import { renderInsideHero } from "./inside-hero.mjs";
 import { renderFranchises } from "./franchises.mjs";
 
 const route = (page, slug) => "?pagina=" + page + (slug ? "&amp;slug=" + slug : "");
@@ -16,9 +17,9 @@ function action(label, href, primary = false, event = null) {
   return '<a class="button' + (primary ? " button--primary" : " button--outline") + '" href="' + href + '"' + measurement + '>' + label + "</a>";
 }
 
-function tile(title, content, { label = "", image = "", alt = "", note = "", actions = "", attributes = "" } = {}) {
+function tile(title, content, { label = "", image = "", alt = "", actions = "", attributes = "" } = {}) {
   return `<article class="tile"${attributes ? " " + attributes : ""}>
-    ${image ? `<figure class="tile-media"><img ${imageAttributes(image, "(max-width: 680px) calc(100vw - 2rem), 34vw")} alt="${alt}" loading="lazy" decoding="async">${note ? `<figcaption>${note}</figcaption>` : ""}</figure>` : ""}
+    ${image ? `<figure class="tile-media"><img ${imageAttributes(image, "(max-width: 680px) calc(100vw - 2rem), 34vw")} alt="${alt}" loading="lazy" decoding="async"></figure>` : ""}
     <div class="tile-body">
       ${label ? `<p class="eyebrow">${label}</p>` : ""}
       <h3>${title}</h3>
@@ -37,12 +38,6 @@ function section(title, body, label = "", attributes = "") {
   </section>`;
 }
 
-function faq(items) {
-  return `<div class="faq">${items.map(([question, answer]) => `<details>
-    <summary>${question}</summary><p>${answer}</p>
-  </details>`).join("")}</div>`;
-}
-
 function plansPage() {
   const [prime, one] = plans;
   const comparison = [
@@ -56,12 +51,7 @@ function plansPage() {
     description: "Compare o que cada plano oferece e encontre o que faz sentido para sua rotina.",
     actions: action("Escolher meu plano", "#lista-planos", true) + action("Comparar planos", "#comparativo"),
   })
-    + `<section class="section" id="lista-planos" data-enrollment-section aria-labelledby="titulo-lista-planos" tabindex="-1">
-      <div class="shell">
-        <div class="plan-studio-title"><h2 id="titulo-lista-planos">Encontre seu plano</h2>${renderPlanUnitField()}</div>
-        ${renderPlanCards()}${planNote}
-      </div>
-    </section>`
+    + renderPlanStudio({ id: "lista-planos", heading: "titulo-lista-planos", title: "Encontre seu plano", compareHref: "#comparativo" })
     + `<section class="section" id="comparativo" data-enrollment-section><div class="shell">
       <div class="section-head"><h2>Compare as opções</h2></div>
       <div class="comparison-wrap" role="region" aria-label="Comparação de planos" tabindex="0">
@@ -78,10 +68,13 @@ function plansPage() {
       </div>
       <div class="actions comparison-actions">${action("Escolher um plano", "#lista-planos", true)}</div>
     </div></section>`
-    + section("Dúvidas sobre os planos", faq([
-      ["Como faço a matrícula?", 'Escolha um plano na <a href="#lista-planos">lista de opções</a>. A unidade de matrícula aparece no botão de acesso ao checkout.'],
-      ["Os valores são iguais em todas as unidades?", "Os valores exibidos do ONE e do PRIME são os mesmos em todas as unidades. Consulte a equipe sobre o IZI GO."],
-    ]));
+    + renderFaqSection({
+      id: "duvidas-planos", heading: "titulo-duvidas-planos", title: "Dúvidas sobre os planos",
+      questions: [
+        ["Como faço a matrícula?", 'Escolha um plano na <a href="#lista-planos">lista de opções</a>. A unidade de matrícula aparece no botão de acesso ao checkout.'],
+        ["Os valores são iguais em todas as unidades?", "Os valores exibidos do ONE e do PRIME são os mesmos em todas as unidades. Consulte a equipe sobre o IZI GO."],
+      ],
+    });
 }
 
 function mapHref(unit, directions = false) {
@@ -125,7 +118,6 @@ function unitsPage() {
       label: unit.location,
       image: unit.image,
       alt: unit.alt,
-      note: unit.note,
       attributes: 'data-unit-city="' + unit.citySlug + '"',
       actions: action("Conhecer unidade", route("unidade", unit.slug)),
     })).join("")}</div>`, "", 'id="lista-unidades"')
@@ -150,10 +142,10 @@ function altoGallery() {
     <div class="shell section-head network-head">
       <div><p class="eyebrow">Alto de Pinheiros</p><h2 id="fotos-unidade">Veja por dentro.</h2></div>
     </div>
-    <div class="network-rail" data-rail>
+    <div class="network-rail" data-rail data-rail-loop data-scroll-scene="rail">
       <div class="network-track" data-rail-track role="region" aria-label="Fotos da IZI Gym Alto de Pinheiros">
-        ${photos.map(([image, title, alt]) => `<figure class="unit-slide unit-slide--photo">
-          <img ${imageAttributes(image, railImageSizes)} alt="${alt}" loading="lazy" decoding="async">
+        ${photos.map(([image, title, alt]) => `<figure class="unit-slide unit-slide--photo unit-slide--location">
+          <div class="unit-slide-media"><img ${imageAttributes(image, railImageSizes)} alt="${alt}" loading="lazy" decoding="async"></div>
           <figcaption class="unit-slide-label"><h3>${title}</h3></figcaption>
         </figure>`).join("")}
       </div>
@@ -161,6 +153,7 @@ function altoGallery() {
         <a class="text-link" href="#tour-unidade">Veja o tour em vídeo</a>
         <div class="rail-controls">
           <span class="rail-count" data-rail-count>01 / 03</span>
+          <button type="button" data-rail-toggle hidden aria-label="Pausar a galeria da unidade" aria-pressed="false" title="Pausar carrossel"><span class="rail-playback-icon" aria-hidden="true"></span></button>
           <button type="button" data-rail-prev aria-label="Foto anterior"><span class="chevron chevron--back" aria-hidden="true"></span></button>
           <button type="button" data-rail-next aria-label="Próxima foto"><span class="chevron" aria-hidden="true"></span></button>
         </div>
@@ -168,7 +161,7 @@ function altoGallery() {
     </div>
   </section>
   <section class="section unit-tour" id="tour-unidade" aria-labelledby="titulo-tour-unidade">
-    <div class="shell split">
+    <div class="shell split surface-panel">
       <div class="section-head">
         <p class="eyebrow">Tour da academia</p>
         <h2 id="titulo-tour-unidade">Conheça a IZI em vídeo.</h2>
@@ -206,7 +199,7 @@ function unitPage(slug) {
     : "";
 
   return renderInsideHero({
-    image: unit.heroImage ?? unit.image, alt: unit.alt, credit: unit.railNote,
+    image: unit.heroImage ?? unit.image, alt: unit.alt,
     position: slug === "parque-10-de-novembro" ? "center 63%" : "center",
     label: unit.location, title: unit.name, description: unit.summary,
     actions: instagram + enroll + directions,

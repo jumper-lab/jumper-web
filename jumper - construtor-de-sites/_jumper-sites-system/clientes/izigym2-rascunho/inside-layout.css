@@ -1,3 +1,6 @@
+.page-inner main {
+  padding-block-start: calc(clamp(.65rem, 1.5vw, 1.25rem) + 3.2rem);
+}
 .page-inner .inside-cover {
   position: relative;
   display: grid;
@@ -16,7 +19,7 @@
 .inside-cover-media,
 .inside-cover-media::after,
 .inside-cover-media img { position: absolute; inset: 0; }
-.inside-cover-media { z-index: -1; overflow: hidden; }
+.inside-cover-media { z-index: 0; overflow: hidden; }
 .inside-cover-media img {
   inline-size: 100%;
   block-size: 100%;
@@ -26,12 +29,15 @@
 .inside-cover-media::after {
   content: "";
   background:
-    linear-gradient(90deg, rgb(19 16 13 / .66), rgb(19 16 13 / .45) 38%, rgb(19 16 13 / .17) 69%, transparent),
-    linear-gradient(0deg, rgb(19 16 13 / .54), rgb(19 16 13 / .17) 48%, transparent 82%);
+    linear-gradient(90deg, rgb(19 16 13 / .55), rgb(19 16 13 / .32) 39%, rgb(19 16 13 / .1) 70%, transparent),
+    linear-gradient(0deg, rgb(19 16 13 / .38), rgb(19 16 13 / .08) 52%, transparent 82%);
 }
-.inside-cover-shell { position: relative; }
-.inside-cover-content { max-inline-size: 56rem; }
-.inside-cover .eyebrow { color: #ffd0b1; }
+.inside-cover-shell {
+  position: relative;
+  z-index: 1;
+}
+.inside-cover-content { position: relative; max-inline-size: 56rem; }
+.inside-cover .eyebrow { color: var(--sand); }
 .inside-cover h1 {
   max-inline-size: 18ch;
   font-size: clamp(2.75rem, 6.2vw, 6.2rem);
@@ -46,30 +52,27 @@
   font-size: clamp(1rem, 1.8vw, 1.26rem);
 }
 .inside-cover :focus-visible { outline-color: var(--paper); }
-.inside-cover p.inside-cover-credit {
-  position: absolute;
-  inset-block-end: clamp(-3.5rem, -3vw, -1.75rem);
-  inset-inline-end: 0;
-  margin: 0;
-  padding: .28rem .55rem;
-  border-radius: .15rem;
-  background: #231d19;
-  color: var(--paper);
-  font-size: .75rem;
+@media (width < 1180px) {
+  .page-inner main {
+    padding-block-start: calc(clamp(.65rem, 1.5vw, 1.25rem) + 2.95rem);
+  }
 }
 
-.page-inner #lista-planos { background: color-mix(in srgb, var(--sand) 38%, var(--paper)); }
-.page-inner #lista-planos .plan-card-action { inline-size: 100%; }
 .page-inner #comparativo .comparison-wrap {
-  border-radius: .65rem;
+  border-radius: var(--media-radius);
 }
 .unit-directory-grid .tile {
   display: flex;
   flex-direction: column;
-  border-radius: .9rem;
-  overflow: clip;
 }
-.unit-directory-grid .tile-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.unit-directory-grid .tile-media { overflow: clip; border-radius: var(--media-radius); }
+.unit-directory-grid .tile-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: .9rem .05rem 1.15rem;
+}
 .unit-directory-grid .tile-body > p:not(.eyebrow) { margin-block-end: 1rem; }
 .unit-directory-grid .tile-body .button { margin-block-start: auto; }
 .unit-overview {
@@ -80,17 +83,14 @@
 }
 .unit-overview > div {
   padding: clamp(1.25rem, 3.2vw, 2.5rem);
-  border-radius: .8rem;
+  border-radius: var(--media-radius);
 }
-.unit-overview > div:first-child { background: var(--sand); }
+.unit-overview > div:first-child { background-color: var(--surface-gray); }
 .unit-overview .actions { margin-block-start: 1rem; }
 .unit-overview .unit-hours > div { padding-block: .78rem; }
 .unit-overview .unit-hours + p { margin-block-start: .85rem; }
 .unit-overview--single { grid-template-columns: minmax(0, 42rem); }
 
-@media (min-width: 881px) {
-  .page-inner #lista-planos .plan-unit-field { margin-inline-end: 4rem; }
-}
 @media (max-width: 760px) {
   .page-inner .inside-cover {
     min-block-size: clamp(24rem, 59svh, 32rem);
@@ -99,13 +99,11 @@
   .page-inner .inside-cover--compact { min-block-size: 21rem; }
   .inside-cover-media::after {
     background:
-      linear-gradient(0deg, rgb(19 16 13 / .75), rgb(19 16 13 / .52) 34%, rgb(19 16 13 / .22) 69%, rgb(19 16 13 / .06)),
-      linear-gradient(90deg, rgb(19 16 13 / .20), transparent 82%);
+      linear-gradient(0deg, rgb(19 16 13 / .56), rgb(19 16 13 / .35) 34%, rgb(19 16 13 / .12) 69%, transparent),
+      linear-gradient(90deg, rgb(19 16 13 / .25), transparent 82%);
   }
   .inside-cover h1 { font-size: clamp(2.55rem, 10vw, 4rem); }
-  .inside-cover p.inside-cover-credit { inset-block-end: -2.6rem; }
   .unit-overview { grid-template-columns: minmax(0, 1fr); }
-  .page-inner #lista-planos .plan-card { min-block-size: 0; }
 }
 
 /* Keep motion on visual children so scroll progress and entry effects remain independent. */

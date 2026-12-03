@@ -1,5 +1,6 @@
 import { renderInsideHome } from './inside-home.mjs';
-import { renderPlanCards, renderPlanUnitField } from './plans.mjs';
+import { renderPlanStudio } from './plans.mjs';
+import { renderFaqSection } from './faq.mjs';
 import { actionIcon } from './icons.mjs';
 import { coverImageSizes, imageAttributes, railImageSizes } from './media.mjs';
 import { altoSlug, units } from './units.mjs';
@@ -28,11 +29,10 @@ const questions = [
   ['Como consulto TotalPass ou Wellhub?', 'A disponibilidade deve ser confirmada com a sua unidade.', './unidades.html', 'Ver unidades'],
 ];
 
-function unitCard({ location, name, slug, image, alt, railNote }) {
+function unitCard({ location, name, slug, image, alt }) {
   return `<a class="unit-slide unit-slide--photo unit-slide--location" href="./unidade-${slug}.html">
     <div class="unit-slide-media">
       <img ${imageAttributes(image, railImageSizes)} alt="${alt}" loading="lazy" decoding="async">
-      ${railNote ? `<span class="unit-photo-note">${railNote}</span>` : ''}
       <span class="unit-slide-action">${actionIcon('location')}</span>
     </div>
     <div class="unit-slide-label"><p>${location}</p><h3>${name}</h3></div>
@@ -141,19 +141,7 @@ export const home = `
     </div>
   </section>
 
-  <section class="section plan-studio" id="planos" data-scroll-scene="plan" data-enrollment-section aria-labelledby="titulo-planos" tabindex="-1">
-    <div class="shell">
-      <div class="plan-studio-title" data-reveal>
-        <div><p class="eyebrow">Planos IZI</p><h2 id="titulo-planos">Planos por unidade.</h2></div>
-        ${renderPlanUnitField()}
-      </div>
-      ${renderPlanCards({ home: true })}
-      <div class="plan-foot">
-        <p>Oferta do PRIME válida até 30/12/2026. <a href="./regulamentos.html">Informações da oferta</a></p>
-        <a class="text-link" href="./planos.html#comparativo" data-plan-link>Comparar os três planos ${actionIcon('comparison')}</a>
-      </div>
-    </div>
-  </section>
+  ${renderPlanStudio({ id: 'planos', heading: 'titulo-planos', title: 'Planos por unidade.', compareHref: './planos.html#comparativo' })}
 
   <section class="event-scene" data-scroll-scene="event" aria-labelledby="titulo-eventos">
     <img ${imageAttributes('community.webp', coverImageSizes('community.webp', 'clamp(28rem, 57vw, 59rem)', 1.11))} alt="Grupo reunido na academia, sorrindo diante da câmera" loading="lazy" decoding="async">
@@ -176,28 +164,14 @@ export const home = `
         <p class="eyebrow">Seja franqueado</p>
         <h2 id="titulo-franquias">Leve a IZI à sua cidade.</h2>
         <p>Conheça o modelo de negócio e converse com a equipe de expansão.</p>
-        <a class="button button--primary" href="./franquias.html">Conheça a franquia ${actionIcon('storefront')}</a>
+        <a class="button button--outline" href="./franquias.html">Conheça a franquia ${actionIcon('storefront')}</a>
       </div>
     </div>
   </section>
-  <section class="section home-faq" id="faq" aria-labelledby="titulo-faq">
-    <div class="shell split">
-      <div data-reveal><p class="eyebrow">Perguntas frequentes</p><h2 id="titulo-faq">Antes de começar.</h2></div>
-      <div class="faq">
-        ${questions.map(([question, answer, href, label]) => `<details>
-          <summary>
-            <span class="faq-question">${question}</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </summary>
-          <p>${answer} <a class="text-link" href="${href}"${href === './planos.html' ? ' data-plan-link' : ''}>${label}</a></p>
-        </details>`).join('')}
-      </div>
-    </div>
-  </section>
-  <section class="home-close" aria-labelledby="titulo-proximo-passo">
-    <div class="shell home-close-inner" data-reveal>
-      <h2 id="titulo-proximo-passo">Seu próximo treino começa aqui.</h2>
-      <a class="button button--primary" href="#planos">Matricule-se ${actionIcon('membership')}</a>
-    </div>
-  </section>
+  ${renderFaqSection({
+    id: 'faq', heading: 'titulo-faq', title: 'Antes de começar.', home: true,
+    questions: questions.map(([question, answer, href, label]) => [
+      question, `${answer} <a class="text-link" href="${href}"${href === './planos.html' ? ' data-plan-link' : ''}>${label}</a>`,
+    ]),
+  })}
 </main>`;

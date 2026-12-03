@@ -40,7 +40,7 @@ function eventCard(event) {
       <p class="editorial-topic">${event.category}</p>
       <h3>${event.name}</h3>
       <p>${event.tagline}</p>
-      <a class="text-link" href="./evento-${event.slug}.html">Conhecer ${event.name}</a>
+      <a class="button button--outline" href="./evento-${event.slug}.html">Conhecer ${event.name}</a>
     </div>
   </article>`;
 }

@@ -47,7 +47,7 @@ export function planSelectionHref(unitSlug, section = 'lista-planos') {
   return `./planos.html${query}#${section}`;
 }
 
-export function renderPlanUnitField() {
+function renderPlanUnitField() {
   return `<label class="plan-unit-field" hidden>
     <span>Unidade de interesse</span>
     <span class="plan-select-wrap"><select id="plan-unit" aria-controls="plan-results">
@@ -63,18 +63,17 @@ function priceBlock({ price, period, terms }) {
   return `<div class="plan-card-rate">${priceMarkup}<p class="plan-terms">${terms}</p></div>`;
 }
 
-export function renderPlanCards({ home = false } = {}) {
+function renderPlanCards() {
   return `<div id="plan-results">
     <p class="plan-checkout-note">Os valores do ONE e do PRIME são iguais em todas as unidades. Os botões de matrícula e consulta levam a ${checkoutUnit.name}.</p>
     <p class="sr-only" data-plan-status role="status"></p>
     <div class="plan-card-grid">${plans.map(plan => `
-    <article class="plan-card plan-card--${plan.id}"${home ? ' data-reveal' : ''}${plan.id === 'prime' ? ' id="plano-izi-prime"' : ''} aria-label="IZI ${plan.name}">
+    <article class="plan-card plan-card--${plan.id}" data-reveal${plan.id === 'prime' ? ' id="plano-izi-prime"' : ''} aria-label="IZI ${plan.name}">
       <header class="plan-card-top">
         <div>
           <h3><span>IZI</span> ${plan.name}</h3>
-          ${home && plan.offer ? `<p class="plan-offer">${plan.offer}</p>` : ''}
+          ${plan.offer ? `<p class="plan-offer">${plan.offer}</p>` : ''}
         </div>
-        ${!home && plan.offer ? `<p class="plan-offer">${plan.offer}</p>` : ''}
       </header>
       <p class="plan-card-summary">${plan.summary}</p>
       <p class="plan-location" data-plan-location hidden></p>
@@ -83,11 +82,25 @@ export function renderPlanCards({ home = false } = {}) {
       ${plan.commitment ? `<p class="plan-commitment">${plan.commitment}</p>` : ''}
       <a class="button ${plan.offer ? 'button--light' : 'button--outline'} plan-card-action" href="${checkoutLinks[plan.id]}"
         data-test-event="${plan.id === 'go' ? 'click_whatsapp' : 'begin_checkout'}" data-plan="${plan.id}" data-unit="${checkoutUnit.slug}">
-        <span class="plan-action-label">${plan.action}${home ? actionIcon(plan.id === 'go' ? 'conversation' : 'membership') : ''}</span>
+        <span class="plan-action-label">${plan.action}${actionIcon(plan.id === 'go' ? 'conversation' : 'membership')}</span>
         <span class="plan-action-destination">${checkoutUnit.name}</span>
       </a>
     </article>`).join('')}</div>
   </div>`;
 }
 
-export const planNote = `<p class="plan-note">Oferta de dezembro válida até 30/12/2026. <a href="./regulamentos.html">Informações da oferta</a></p>`;
+export function renderPlanStudio({ id, heading, title, compareHref }) {
+  return `<section class="section plan-studio" id="${id}" data-scroll-scene="plan" data-enrollment-section aria-labelledby="${heading}" tabindex="-1">
+    <div class="shell surface-panel">
+      <div class="plan-studio-title" data-reveal>
+        <div><p class="eyebrow">Planos IZI</p><h2 id="${heading}">${title}</h2></div>
+        ${renderPlanUnitField()}
+      </div>
+      ${renderPlanCards()}
+      <div class="plan-foot">
+        <p class="plan-note">Oferta do PRIME válida até 30/12/2026. <a href="./regulamentos.html">Informações da oferta</a></p>
+        <a class="text-link" href="${compareHref}" data-plan-link>Comparar os três planos ${actionIcon('comparison')}</a>
+      </div>
+    </div>
+  </section>`;
+}

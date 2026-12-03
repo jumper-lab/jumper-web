@@ -172,6 +172,10 @@ for (const switcher of document.querySelectorAll('[data-switch]')) {
   controlGroup.setAttribute('role', 'tablist');
   const layered = switcher.hasAttribute('data-layered-switch');
   const allowHover = switcher.hasAttribute('data-hover-switch');
+  let selectedId;
+  let photoLayer = 0;
+  let photoFade;
+  let hoverTimer;
 
   if (layered) {
     const stacked = matchMedia('(max-width: 820px)');
@@ -181,6 +185,12 @@ for (const switcher of document.querySelectorAll('[data-switch]')) {
   }
 
   function selectChoice(id, { focus = false } = {}) {
+    clearTimeout(hoverTimer);
+    if (id === selectedId) {
+      if (focus) controls.find(control => control.dataset.choice === id).focus();
+      return;
+    }
+    selectedId = id;
     for (const control of controls) {
       const active = control.dataset.choice === id;
       control.setAttribute('aria-selected', String(active));
@@ -195,6 +205,26 @@ for (const switcher of document.querySelectorAll('[data-switch]')) {
       } else {
         panel.hidden = inactive;
       }
+    }
+    if (layered) {
+      const selected = participants.find(panel => panel.id === id);
+      selected.style.zIndex = ++photoLayer;
+      selected.setAttribute('data-choice-photo', '');
+
+      function clearCoveredPhotos() {
+        if (selectedId !== id) return;
+        for (const panel of participants) {
+          if (panel === selected) continue;
+          panel.removeAttribute('data-choice-photo');
+          panel.style.removeProperty('z-index');
+        }
+      }
+
+      const fade = selected.querySelector('.experience-media').getAnimations()
+        .find(animation => animation.transitionProperty === 'opacity');
+      photoFade = fade;
+      if (fade) fade.finished.then(clearCoveredPhotos, () => {});
+      else clearCoveredPhotos();
     }
   }
 
@@ -212,10 +242,17 @@ for (const switcher of document.querySelectorAll('[data-switch]')) {
     });
     if (allowHover) {
       control.addEventListener('pointerenter', event => {
-        const focused = document.activeElement;
-        const navigatingWithKeys = switcher.contains(focused) && focused.matches(':focus-visible');
-        if (event.pointerType === 'mouse' && !navigatingWithKeys) selectChoice(id);
+        if (event.pointerType !== 'mouse') return;
+        const preview = () => {
+          const focused = document.activeElement;
+          if (control.matches(':hover') && !(switcher.contains(focused) && focused.matches(':focus-visible'))) selectChoice(id);
+        };
+        hoverTimer = setTimeout(() => {
+          if (photoFade?.playState === 'running') photoFade.finished.then(preview, () => {});
+          else preview();
+        }, 70);
       });
+      control.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
     }
   }
 
@@ -235,15 +272,18 @@ for (const switcher of document.querySelectorAll('[data-switch]')) {
     selectChoice(controls[next].dataset.choice, { focus: true });
   });
 
-  switcher.classList.add('is-enhanced');
   const requestedChoice = controls.find(control => '#' + control.dataset.choice === location.hash);
   selectChoice((requestedChoice ?? controls[0]).dataset.choice);
+  switcher.classList.add('is-enhanced');
 }
 
 const header = document.querySelector('.site-header');
 if (header) {
+  let scrolled = scrollY > 24;
   function paintHeader() {
-    header.classList.toggle('has-scrolled', scrollY > 24);
+    // Leave room for trackpad movement around the start of the fade.
+    scrolled = scrollY > (scrolled ? 16 : 32);
+    header.classList.toggle('has-scrolled', scrolled);
   }
   paintHeader();
   addEventListener('scroll', paintHeader, { passive: true });
@@ -284,6 +324,32 @@ if (mobileEnrollment && enrollmentSections.length && 'IntersectionObserver' in w
     mobileEnrollment.inert = visibleSections.size > 0;
   }, { rootMargin: '0px 0px -64px 0px' });
   for (const section of enrollmentSections) observer.observe(section);
+}
+
+const floatingActions = document.querySelectorAll('.page-actions .button');
+if (floatingActions.length) {
+  const photoSurfaces = '.scene-hero, .inside-cover, .event-scene, .unit-slide-media, '
+    + '.unit-photo-rail .unit-slide--photo, .experience-media, .tile-media, '
+    + '.editorial-card-photo, .franchise-overview-photo, .unit-page-photo > img';
+  let floatingFrame = 0;
+  function updateFloatingBackgrounds() {
+    floatingFrame = 0;
+    const photoStates = Array.from(floatingActions, (button) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      if (!width || !height) return false;
+      const surface = document.elementsFromPoint(x + width / 2, y + height / 2)
+        .find(element => !element.closest('.page-actions'));
+      return !!surface?.closest(photoSurfaces);
+    });
+    floatingActions.forEach((button, index) => button.toggleAttribute('data-over-photo', photoStates[index]));
+  }
+  function scheduleFloatingBackgrounds() {
+    if (!floatingFrame) floatingFrame = requestAnimationFrame(updateFloatingBackgrounds);
+  }
+  scheduleFloatingBackgrounds();
+  addEventListener('scroll', scheduleFloatingBackgrounds, { passive: true });
+  addEventListener('resize', scheduleFloatingBackgrounds, { passive: true });
+  addEventListener('pageshow', scheduleFloatingBackgrounds);
 }
 
 const planUnit = document.getElementById('plan-unit');

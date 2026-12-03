@@ -1,7 +1,7 @@
 import { coverImageSizes, imageAttributes } from './media.mjs';
 
 export function renderInsideHero({
-  image, label, title, description, actions = '', position = 'center', alt = '', credit = '', compact = false,
+  image, label, title, description, actions = '', position = 'center', alt = '', compact = false,
 }) {
   const portraitHeight = compact ? '21rem' : 'clamp(24rem, 59svh, 32rem)';
   const wideHeight = compact ? 'clamp(22rem, 53svh, 35rem)' : 'clamp(27rem, 68svh, 47rem)';
@@ -18,7 +18,6 @@ export function renderInsideHero({
         <p class="inside-cover-description">${description}</p>
         ${actions ? `<div class="actions">${actions}</div>` : ''}
       </div>
-      ${credit ? `<p class="inside-cover-credit">${credit}</p>` : ''}
     </div>
   </section>`;
 }

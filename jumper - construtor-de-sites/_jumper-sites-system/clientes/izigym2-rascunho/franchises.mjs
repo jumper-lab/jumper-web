@@ -1,5 +1,6 @@
 import { renderInsideHero } from './inside-hero.mjs';
 import { imageAttributes } from './media.mjs';
+import { renderFaqSection } from './faq.mjs';
 
 const franchiseSite = 'https://franquias.izigym.com.br/';
 
@@ -74,7 +75,7 @@ function franchiseForm() {
 export function renderFranchises() {
   return `<div class="franchise-page">
     ${renderInsideHero({
-      image: 'banner-franquias.webp', position: 'center 50%', credit: 'Imagem institucional',
+      image: 'banner-franquias.webp', position: 'center 50%',
       label: 'Franquias IZI Gym',
       title: 'Leve a IZI à sua cidade.',
       description: 'Um modelo de academia que reúne design, tecnologia e bem-estar para quem quer empreender no mercado fitness.',
@@ -94,7 +95,7 @@ export function renderFranchises() {
       </div>
     </section>
     <section class="section franchise-finance" id="investimento" aria-labelledby="franchise-investment-title">
-      <div class="shell franchise-finance-layout">
+      <div class="shell franchise-finance-layout surface-panel">
         <div class="franchise-investment">
           <p class="eyebrow">Investimento inicial</p>
           <h2 id="franchise-investment-title">A partir de <span>R$ 1,5 milhão</span></h2>
@@ -119,28 +120,26 @@ export function renderFranchises() {
         </div>
       </div>
     </section>
-    <section class="section franchise-interest" id="interesse" tabindex="-1" aria-labelledby="franchise-interest-title">
+    <section class="section expansion-panel franchise-interest" id="interesse" tabindex="-1" aria-labelledby="franchise-interest-title" data-scroll-scene="expansion">
       <div class="shell franchise-interest-layout">
         <div class="franchise-interest-copy">
           <p class="eyebrow">Fale com a expansão</p>
           <h2 id="franchise-interest-title">Em qual cidade você quer abrir sua IZI?</h2>
           <p>Converse com a equipe sobre regiões disponíveis, investimento e as próximas etapas da implantação.</p>
-          <a class="button button--light" href="${franchiseSite}">Abrir cadastro oficial</a>
+          <a class="button button--primary" href="${franchiseSite}">Abrir cadastro oficial</a>
         </div>
-        <div class="franchise-interest-fields">
+        <div class="franchise-interest-fields surface-panel">
           <h3>Dados de interesse</h3>
           ${franchiseForm()}
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="franchise-faq-title">
-      <div class="shell">
-        <div class="section-head"><h2 id="franchise-faq-title">Dúvidas sobre a franquia</h2></div>
-        <div class="faq">
-          <details><summary>Como avaliar a cidade onde quero investir?</summary><p>Informe a cidade e o estado no cadastro oficial para conversar com a equipe de expansão sobre a região.</p></details>
-          <details><summary>Onde obtenho os detalhes do investimento?</summary><p>Consulte o <a href="${franchiseSite}">site oficial de franquias</a> e converse com a equipe sobre os custos de implantação e operação para a unidade que você pretende abrir.</p></details>
-        </div>
-      </div>
-    </section>
+    ${renderFaqSection({
+      id: 'duvidas-franquia', heading: 'franchise-faq-title', title: 'Dúvidas sobre a franquia',
+      questions: [
+        ['Como avaliar a cidade onde quero investir?', 'Informe a cidade e o estado no cadastro oficial para conversar com a equipe de expansão sobre a região.'],
+        ['Onde obtenho os detalhes do investimento?', `Consulte o <a href="${franchiseSite}">site oficial de franquias</a> e converse com a equipe sobre os custos de implantação e operação para a unidade que você pretende abrir.`],
+      ],
+    })}
   </div>`;
 }

@@ -38,7 +38,7 @@ export function renderLocalForm({ prefix, legend, notice, extraFields, kind = 'i
 
 export function renderInterestForm(programName) {
   return `<section class="section program-registration" id="inscricao" aria-labelledby="titulo-inscricao" tabindex="-1">
-    <div class="shell">
+    <div class="shell surface-panel">
       <div class="section-head"><div><h2 id="titulo-inscricao">Interesse em ${programName}</h2></div></div>
       ${renderLocalForm({
         prefix: 'interest',

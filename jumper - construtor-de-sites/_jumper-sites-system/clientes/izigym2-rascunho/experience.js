@@ -404,7 +404,7 @@ if ('IntersectionObserver' in window) {
     ['from-end', '.franchise-scenarios, .franchise-interest-fields, .editorial-aside'],
     ['image', '.franchise-overview-photo, .editorial-split > figure, .unit-tour-video'],
     ['cards', '.plan-card, .unit-directory-grid > .tile, .editorial-card, .franchise-support-grid > *, .unit-overview > div'],
-    ['top', '.event-copy, .home-close-inner'],
+    ['top', '.event-copy'],
     ['heading', '.section-head, .performance-head, .plan-studio-title, .franchise-support-copy, .franchise-interest-copy'],
     ['line', '.faq > details'],
     ['rise', '[data-reveal], .program-registration .local-form, .comparison-wrap'],

@@ -4,8 +4,8 @@
 .has-scroll-motion .footer-main > :focus-within { opacity: 1; }
 .footer-main { --footer-link-accent: #a83203; }
 
-.scene-copy { isolation: isolate; }
-.scene-copy::before {
+:is(.scene-copy, .inside-cover-content) { isolation: isolate; }
+:is(.scene-copy, .inside-cover-content)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -20,6 +20,11 @@
   .scene-copy::before {
     background: linear-gradient(90deg, rgb(10 8 6 / .46) 34%, rgb(10 8 6 / .3) 64%, transparent);
   }
+  .inside-cover-content::before {
+    inset-block: -4rem;
+    background: linear-gradient(90deg, rgb(10 8 6 / .72), rgb(10 8 6 / .66) 68%, rgb(10 8 6 / .56) 92%, rgb(10 8 6 / .34));
+    mask-image: linear-gradient(to bottom, transparent, #000 23%, #000 76%, transparent);
+  }
 }
 
 :is(.main-nav, .mobile-nav) > a:focus-visible { outline-width: 2px; }
@@ -30,6 +35,7 @@ html { scroll-padding-block-end: 5rem; }
 @media (forced-colors: none) {
   :is(.plan-select-wrap, .field) select:focus-visible {
     outline: none;
+    transition: none;
     color: var(--paper);
     background-color: var(--ink);
     color-scheme: dark;

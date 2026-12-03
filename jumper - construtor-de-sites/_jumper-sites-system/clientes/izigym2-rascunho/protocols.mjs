@@ -1,6 +1,7 @@
 import { renderInsideHero } from './inside-hero.mjs';
 import { renderInterestForm } from './interest-form.mjs';
 import { imageAttributes } from './media.mjs';
+import { renderFaqSection } from './faq.mjs';
 
 const instagram = 'https://www.instagram.com/izigym.brasil/';
 
@@ -58,7 +59,7 @@ function renderOverview() {
             <p class="editorial-topic">${program.audience}</p>
             <h3>${program.name}</h3>
             <p>${program.intro}</p>
-            <a class="text-link" href="./protocolo-${slug}.html">Conhecer ${program.name}</a>
+            <a class="button button--outline" href="./protocolo-${slug}.html">Conhecer ${program.name}</a>
           </div>
         </article>`).join('')}
       </div>
@@ -89,17 +90,11 @@ function renderProgram(program) {
       </aside>
     </div>
   </section>
-  <section class="section" id="duvidas-protocolo" aria-labelledby="titulo-duvidas-protocolo">
-    <div class="shell editorial-split">
-      <h2 id="titulo-duvidas-protocolo">Dúvidas sobre o protocolo</h2>
-      <div class="editorial-prose">
-        <div class="faq">
-          ${program.faq.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}
-        </div>
-        <a class="text-link editorial-return" href="./protocolos.html">Ver todos os protocolos</a>
-      </div>
-    </div>
-  </section>
+  ${renderFaqSection({
+    id: 'duvidas-protocolo', heading: 'titulo-duvidas-protocolo', title: 'Dúvidas sobre o protocolo',
+    questions: program.faq,
+    after: '<a class="text-link editorial-return" href="./protocolos.html">Ver todos os protocolos</a>',
+  })}
   ${renderInterestForm(program.name)}`;
 }
 
