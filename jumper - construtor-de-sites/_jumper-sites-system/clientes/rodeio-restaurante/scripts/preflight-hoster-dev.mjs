@@ -69,6 +69,73 @@ export async function listSiteAssets(root, slug) {
   return files;
 }
 
+const redirectStatuses = [301, 302, 303, 307, 308];
+const retryableNetworkCodes = new Set(['ECONNRESET', 'ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET']);
+
+async function readPublishedAsset(fetchPublished, url, sitePrefix, byteLength) {
+  const idle = new AbortController();
+  const idleTimer = setTimeout(() => {
+    idle.abort(new DOMException('30 s sem receber dados', 'TimeoutError'));
+  }, 30_000);
+  // Bound the entire request, but let slower transfers finish while bytes keep arriving.
+  const transferLimit = Math.min(300_000, Math.max(60_000, Math.ceil(byteLength / (96 * 1024)) * 1_000));
+  const signal = AbortSignal.any([idle.signal, AbortSignal.timeout(transferLimit)]);
+  try {
+    let currentUrl = url;
+    for (let redirects = 0; redirects < 4; redirects += 1) {
+      const response = await fetchPublished(currentUrl.href, {
+        redirect: 'manual',
+        headers: {
+          'Cache-Control': 'no-cache',
+          ...(process.env.HOSTER_DEV_AUDIT_TOKEN ? { 'X-Jumper-Dev-Audit-Token': process.env.HOSTER_DEV_AUDIT_TOKEN } : {}),
+        },
+        signal,
+      });
+      idleTimer.refresh();
+      if (redirectStatuses.includes(response.status)) {
+        await response.body?.cancel();
+        const location = response.headers.get('Location');
+        if (!location) throw new Error('redirecionamento sem destino');
+        const nextUrl = new URL(location, currentUrl);
+        if (nextUrl.origin !== url.origin || !nextUrl.pathname.startsWith(sitePrefix)) {
+          throw new Error('redirecionamento saiu do site dev; token não enviado');
+        }
+        currentUrl = nextUrl;
+        continue;
+      }
+      if (response.status !== 200 || response.headers.get('X-Jumper-Worker') !== workerName) {
+        await response.body?.cancel();
+        return { status: response.status, hash: null };
+      }
+      const hash = createHash('sha256');
+      if (response.body) {
+        for await (const chunk of response.body) {
+          hash.update(chunk);
+          idleTimer.refresh();
+        }
+      }
+      signal.throwIfAborted();
+      return { status: response.status, hash: hash.digest('hex') };
+    }
+    throw new Error('redirecionamentos demais');
+  } catch (error) {
+    signal.throwIfAborted();
+    throw error;
+  } finally {
+    clearTimeout(idleTimer);
+  }
+}
+
+async function readPublishedAssetWithRetry(fetchPublished, url, sitePrefix, byteLength) {
+  try {
+    return await readPublishedAsset(fetchPublished, url, sitePrefix, byteLength);
+  } catch (error) {
+    if (error.name !== 'TimeoutError' && !retryableNetworkCodes.has(error.cause?.code)) throw error;
+    // A new request must complete and match in full. A partial response never counts.
+    return readPublishedAsset(fetchPublished, url, sitePrefix, byteLength);
+  }
+}
+
 export async function compareUntouchedSites({ allowedSlug, root = assetsRoot, fetchPublished = fetch, concurrency = 8, inventory, baselineInventory } = {}) {
   if (allowedSlug !== null && !developmentSlugs.includes(allowedSlug)) throw new Error(`Caminho dev não autorizado: ${allowedSlug}`);
   const expected = inventory || JSON.parse(await readFile(inventoryPath, 'utf8'));
@@ -102,34 +169,12 @@ export async function compareUntouchedSites({ allowedSlug, root = assetsRoot, fe
       try {
         const candidate = await readFile(join(root, path));
         const sitePrefix = `/${path.split('/')[0]}/`;
-        let currentUrl = url;
-        let response;
-        for (let redirects = 0; redirects < 4; redirects += 1) {
-          response = await fetchPublished(currentUrl.href, {
-            redirect: 'manual',
-            headers: {
-              'Cache-Control': 'no-cache',
-              ...(process.env.HOSTER_DEV_AUDIT_TOKEN ? { 'X-Jumper-Dev-Audit-Token': process.env.HOSTER_DEV_AUDIT_TOKEN } : {}),
-            },
-            // Large client videos need time for a complete byte-for-byte audit.
-            signal: AbortSignal.timeout(Math.min(120000, Math.max(30000, Math.ceil(candidate.byteLength / (256 * 1024)) * 1000))),
-          });
-          if (![301, 302, 303, 307, 308].includes(response.status)) break;
-          const location = response.headers.get('Location');
-          if (!location) throw new Error('redirecionamento sem destino');
-          const nextUrl = new URL(location, currentUrl);
-          if (nextUrl.origin !== url.origin || !nextUrl.pathname.startsWith(sitePrefix)) {
-            throw new Error('redirecionamento saiu do site dev; token não enviado');
-          }
-          currentUrl = nextUrl;
-        }
-        if ([301, 302, 303, 307, 308].includes(response.status)) throw new Error('redirecionamentos demais');
-        if (response.status !== 200 || response.headers.get('X-Jumper-Worker') !== workerName) {
-          differences.push(`${path}: página publicada não veio do ${workerName} (HTTP ${response.status})`);
+        const published = await readPublishedAssetWithRetry(fetchPublished, url, sitePrefix, candidate.byteLength);
+        if (published.hash === null) {
+          differences.push(`${path}: página publicada não veio do ${workerName} (HTTP ${published.status})`);
           continue;
         }
-        const published = Buffer.from(await response.arrayBuffer());
-        if (digest(candidate) !== digest(published)) differences.push(`${path}: pacote difere do dev publicado`);
+        if (digest(candidate) !== published.hash) differences.push(`${path}: pacote difere do dev publicado`);
       } catch (error) {
         differences.push(`${path}: não foi possível comparar (${error.message})`);
       }

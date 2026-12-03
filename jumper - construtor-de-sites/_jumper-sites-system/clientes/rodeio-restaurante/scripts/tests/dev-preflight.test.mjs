@@ -72,6 +72,47 @@ test('bloqueia quando outro Worker responde no lugar do dev', async () => {
   }
 });
 
+test('repete leituras interrompidas e só aprova quando o arquivo completo confere', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'hoster-dev-retry-'));
+  try {
+    const inventory = {};
+    for (const slug of developmentSlugs) {
+      await mkdir(join(root, slug));
+      await writeFile(join(root, slug, 'index.html'), 'igual');
+      inventory[slug] = [`${slug}/index.html`];
+    }
+    const headers = { 'X-Jumper-Worker': 'jumper-hoster-dev' };
+    const interruptedResponse = () => new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('ig'));
+      },
+      pull(controller) {
+        controller.error(new DOMException('leitura interrompida', 'TimeoutError'));
+      },
+    }), { headers });
+    const mismatch = 'casabelie/index.html: pacote difere do dev publicado';
+    const scenarios = [
+      { responses: [interruptedResponse, () => new Response('igual', { headers })], differences: [] },
+      { responses: [interruptedResponse, () => new Response('outro', { headers })], differences: [mismatch] },
+      { responses: [interruptedResponse, interruptedResponse], differences: [
+        'casabelie/index.html: não foi possível comparar (leitura interrompida)',
+      ] },
+      { responses: [() => new Response('outro', { headers })], differences: [mismatch] },
+    ];
+    for (const { responses, differences } of scenarios) {
+      let attempts = 0;
+      const fetchPublished = async (url) => new URL(url).pathname === '/casabelie/index.html'
+        ? responses[attempts++]()
+        : new Response('igual', { headers });
+      const result = await compareUntouchedSites({ allowedSlug: 'izigym2', root, inventory, fetchPublished });
+      assert.deepEqual(result.differences, differences);
+      assert.equal(attempts, responses.length);
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test('deploy somente do código confere os nove sites, sem exceção', async () => {
   const root = await mkdtemp(join(tmpdir(), 'hoster-dev-worker-only-'));
   try {
