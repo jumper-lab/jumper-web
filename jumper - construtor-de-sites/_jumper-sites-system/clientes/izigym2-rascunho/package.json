@@ -1,0 +1,10 @@
+{
+  "name": "izigym2-rascunho",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && python3 preview.py"
+  }
+}

@@ -76,23 +76,72 @@ test('marca uma resposta dev sem mudar seu corpo', async () => {
   assert.equal(await response.text(), 'cópia publicada');
 });
 
-test('IZI desenvolvimento2 mantém assets, imagens e fallback dentro do próprio slug', async () => {
-  for (const [path, expected] of [
-    ['/izigym2/assets/izigym-layout.js', '/izigym2/assets/izigym-layout.js'],
-    ['/izigym2/cdn-cgi/image/width=640/images/hero-izigym.jpg', '/izigym2/images/hero-izigym.jpg'],
-    ['/izigym2/rota-interna', '/izigym2/index.html'],
-  ]) {
-    const fetched = [];
-    const response = await devWorker.fetch(new Request(`https://site.jumper.dev.br${path}`, { headers: { Accept: 'text/html' } }), {
-      ASSETS: { fetch: async request => {
-        const pathname = new URL(request.url).pathname;
-        fetched.push(pathname);
-        return new Response('preservado', { status: pathname.endsWith('rota-interna') ? 404 : 200 });
-      } },
+const iziOrigin = 'https://site.jumper.dev.br';
+const iziPrefix = '/izigym2';
+const redirectManifest = {
+  paths: { '/planos.html': '/planos/', '/planos': '/planos/', '/index.html': '/' },
+  queries: { 'unidade:alto-de-pinheiros': '/unidades/alto-de-pinheiros/', home: '/' },
+};
+
+function iziAssets(calls = []) {
+  return { ASSETS: { fetch: async request => {
+    const pathname = new URL(request.url).pathname;
+    calls.push(pathname);
+    if (pathname === `${iziPrefix}/redirects.json`) return Response.json(redirectManifest);
+    if (pathname === `${iziPrefix}/assets/site.js`) {
+      return new Response('asset', { headers: { 'Content-Type': 'text/javascript', 'Cache-Control': 'max-age=60' } });
+    }
+    const found = pathname === `${iziPrefix}/unidades/alto-de-pinheiros/`;
+    return new Response(found ? 'página da unidade' : '404 da IZI', {
+      status: found ? 200 : 404, headers: { 'Content-Type': 'text/html' },
     });
-    assert.equal(fetched.at(-1), expected);
-    assert.equal(response.status, 200);
+  } } };
+}
+
+test('IZI desenvolvimento2 serve subrotas, assets e 404 sob o mesmo prefixo', async () => {
+  for (const [path, status, body] of [
+    ['/unidades/alto-de-pinheiros/', 200, 'página da unidade'],
+    ['/unidades/inexistente/', 404, '404 da IZI'],
+    ['/assets/site.js', 200, 'asset'],
+  ]) {
+    const calls = [];
+    const url = `${iziOrigin}${iziPrefix}${path}`;
+    const response = await devWorker.fetch(new Request(url), iziAssets(calls));
+    assert.deepEqual(calls, [iziPrefix + path]);
+    assert.equal(response.status, status);
     assert.equal(response.headers.get('X-Jumper-Worker'), 'jumper-hoster-dev');
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.equal(response.headers.get('Cache-Control'), path.endsWith('.js') ? 'max-age=60' : 'no-store, max-age=0, no-transform');
+    assert.equal(await response.text(), body);
   }
-  assert.equal(isDevelopmentRequest(new URL('https://site.jumper.dev.br/izigym20/')), false);
+  assert.equal(isDevelopmentRequest(new URL(`${iziOrigin}/izigym20/`)), false);
+  assert.equal(isDevelopmentRequest(new URL(`${iziOrigin}/izigym2`)), false);
+});
+
+test('IZI desenvolvimento2 redireciona aliases por 301 e preserva parâmetros de campanha', async () => {
+  for (const [source, destination] of [
+    ['/planos.html?utm_source=qa', '/planos/?utm_source=qa'],
+    ['/planos?unidade=alto-de-pinheiros', '/planos/?unidade=alto-de-pinheiros'],
+    ['/index.html', '/'],
+    ['/?pagina=home&utm_source=qa', '/?utm_source=qa'],
+    ['/?pagina=unidade&slug=alto-de-pinheiros&utm_source=qa', '/unidades/alto-de-pinheiros/?utm_source=qa'],
+  ]) {
+    const calls = [];
+    const request = new Request(`${iziOrigin}${iziPrefix}${source}`, { method: 'HEAD' });
+    const response = await devWorker.fetch(request, iziAssets(calls));
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('Location'), iziOrigin + iziPrefix + destination);
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.deepEqual(calls, [iziPrefix + '/redirects.json']);
+  }
+});
+
+test('IZI desenvolvimento2 verifica senha antes de ler aliases ou conteúdo', async () => {
+  const calls = [];
+  const url = `${iziOrigin}${iziPrefix}/planos.html`;
+  const response = await devWorker.fetch(new Request(url), {
+    ...iziAssets(calls), HOSTER_DEV_PASSWORD_IZIGYM2: 'segredo-de-teste-apenas',
+  });
+  assert.equal(response.status, 401);
+  assert.deepEqual(calls, []);
 });

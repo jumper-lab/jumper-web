@@ -1,0 +1,56 @@
+.has-scroll-motion .footer-main > * {
+  opacity: calc(.9 + var(--footer-arrival) * .1);
+}
+.has-scroll-motion .footer-main > :focus-within { opacity: 1; }
+.footer-main { --footer-link-accent: #a83203; }
+
+:is(.scene-copy, .inside-cover-content) { isolation: isolate; }
+:is(.scene-copy, .inside-cover-content)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: -3.5rem;
+  inset-inline-start: calc(-1 * var(--gutter));
+  inline-size: min(100vw, 58rem);
+  background: linear-gradient(90deg, rgb(10 8 6 / .5) 26%, rgb(10 8 6 / .32) 57%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 64%, transparent);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .scene-copy::before {
+    background: linear-gradient(90deg, rgb(10 8 6 / .46) 34%, rgb(10 8 6 / .3) 64%, transparent);
+  }
+  .inside-cover-content::before {
+    inset-block: -4rem;
+    background: linear-gradient(90deg, rgb(10 8 6 / .72), rgb(10 8 6 / .66) 68%, rgb(10 8 6 / .56) 92%, rgb(10 8 6 / .34));
+    mask-image: linear-gradient(to bottom, transparent, #000 23%, #000 76%, transparent);
+  }
+}
+
+:is(.main-nav, .mobile-nav) > a:focus-visible { outline-width: 2px; }
+
+html { scroll-padding-block-end: 5rem; }
+:where(main, .site-footer) :focus-visible { scroll-margin-block: .5rem; }
+
+@media (forced-colors: none) {
+  :is(.plan-select-wrap, .field) select:focus-visible {
+    outline: none;
+    transition: none;
+    color: var(--paper);
+    background-color: var(--ink);
+    color-scheme: dark;
+  }
+  .plan-select-wrap:has(select:focus-visible)::after { border-color: var(--paper); }
+}
+
+@media (max-height: 460px) {
+  .cookie-banner { max-block-size: 42vh; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight; }
+  :is(.main-nav, .mobile-nav) > a:focus-visible { outline-color: Highlight; }
+  .cookie-banner, .cookie-dialog { border-color: CanvasText; }
+  .contact-float { forced-color-adjust: none; }
+  .contact-float:focus-visible { outline-color: Highlight; }
+}
