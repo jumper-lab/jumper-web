@@ -1,6 +1,7 @@
 import hoster from './worker.mjs';
 import { verifyDevAccess } from './dev-access.mjs';
 import { gateDevSite, passwordBindingFor } from './dev-site-password.mjs';
+import { fetchIzigym2 } from './izigym2-dev.mjs';
 
 export const previewHost = 'site-dev.jumper.dev.br';
 
@@ -75,7 +76,9 @@ export default {
     const slug = developmentSlugs.find((candidate) => url.pathname.startsWith(`/${candidate}/`));
     const denied = await gateDevSite(request, env, slug);
     if (denied) return denied;
-    const response = await hoster.fetch(request, env, context);
+    const response = slug === 'izigym2'
+      ? await fetchIzigym2(request, env.ASSETS)
+      : await hoster.fetch(request, env, context);
     const headers = new Headers(response.headers);
     headers.set('X-Jumper-Worker', 'jumper-hoster-dev');
     if (env[passwordBindingFor(slug)] !== undefined) {
